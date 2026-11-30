@@ -82,11 +82,11 @@ export function CommissionDrawer({ isOpen, onClose }: CommissionDrawerProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="customDrawerTitle"
-      className="dialog-backdrop fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex justify-end"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex justify-end"
       onClick={onClose}
     >
       <div
-        className="dialog-panel w-full max-w-md bg-surface h-full overflow-y-auto p-5 sm:p-6 shadow-sheet border-l border-ink/12 flex flex-col justify-between"
+        className="animate-drawer-in w-full max-w-md bg-surface h-full overflow-y-auto p-5 sm:p-6 shadow-sheet border-l border-ink/12 flex flex-col justify-between"
         onClick={(e) => e.stopPropagation()}
       >
         <div>

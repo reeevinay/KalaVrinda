@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Product, ProductVariant, ShringarAddon } from '@/db/types';
 import { ArtworkRenderer } from './ArtworkRenderer';
+import { TiltPlate } from './TiltPlate';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -35,6 +36,7 @@ export function ProductDetailModal({
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'artwork' | 'zoom' | 'scale'>('artwork');
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
 
   useEffect(() => {
     if (product) {
@@ -94,11 +96,11 @@ export function ProductDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="productModalTitle"
-      className="dialog-backdrop fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4"
       onClick={onClose}
     >
       <div
-        className="dialog-panel w-full md:max-w-4xl bg-surface rounded-t-3xl md:rounded-2xl max-h-[92vh] overflow-y-auto shadow-sheet border border-ink/12"
+        className="animate-modal-in w-full md:max-w-4xl bg-surface rounded-t-3xl md:rounded-2xl max-h-[92vh] overflow-y-auto shadow-sheet border border-ink/12"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile drag handle */}
@@ -143,19 +145,33 @@ export function ProductDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 items-start">
             {/* Left: Artwork / Scale Inspector */}
             <div>
-              <div className="aspect-square rounded-2xl overflow-hidden border border-ink/12 bg-sandstone flex items-center justify-center">
+              <div
+                onMouseMove={(e) => {
+                  if (viewMode !== 'zoom') return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                  const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                  setZoomOrigin({ x, y });
+                }}
+                onMouseLeave={() => {
+                  if (viewMode === 'zoom') setZoomOrigin({ x: 50, y: 50 });
+                }}
+                className="aspect-square rounded-2xl overflow-hidden border border-ink/12 bg-sandstone flex items-center justify-center relative"
+              >
                 {viewMode === 'scale' ? (
                   isMandala ? (
                     <div className="w-full h-full bg-sandstone flex flex-col items-center justify-between p-5">
                       <span className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                         Wall Proportion Reference
                       </span>
-                      <div className="w-40 h-40 rounded-xl overflow-hidden border-4 border-ink/80 shadow-atelier my-auto">
-                        <ArtworkRenderer artType={product.artwork_key} />
-                      </div>
+                      <TiltPlate maxTilt={10} perspective={1000} glare className="w-40 h-40 rounded-xl my-auto">
+                        <div className="w-full h-full rounded-xl overflow-hidden border-4 border-ink/80 shadow-lifted">
+                          <ArtworkRenderer artType={product.artwork_key} />
+                        </div>
+                      </TiltPlate>
                       <div className="w-full pt-2 border-t border-ink/15 flex items-center justify-between text-[11px] text-muted">
-                        <span>Eye-level hang: 57"–60"</span>
-                        <span>12" / 18" / 24"</span>
+                        <span>Eye-level hang: 57&quot;–60&quot;</span>
+                        <span>12&quot; / 18&quot; / 24&quot;</span>
                       </div>
                     </div>
                   ) : (
@@ -171,19 +187,19 @@ export function ProductDetailModal({
                       <div className="space-y-2 text-xs">
                         <div className="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
                           <span className="font-medium">Size 0 – 1</span>
-                          <span className="font-semibold text-ink">3" – 4.5" diameter</span>
+                          <span className="font-semibold text-ink">3&quot; – 4.5&quot; diameter</span>
                         </div>
                         <div className="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
                           <span className="font-medium">Size 2 – 3</span>
-                          <span className="font-semibold text-ink">6" – 7" diameter</span>
+                          <span className="font-semibold text-ink">6&quot; – 7&quot; diameter</span>
                         </div>
                         <div className="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
                           <span className="font-medium">Size 4 – 5</span>
-                          <span className="font-semibold text-ink">8.5" – 10" diameter</span>
+                          <span className="font-semibold text-ink">8.5&quot; – 10&quot; diameter</span>
                         </div>
                         <div className="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
                           <span className="font-medium">Size 6+</span>
-                          <span className="font-semibold text-ink">12"+ diameter</span>
+                          <span className="font-semibold text-ink">12&quot;+ diameter</span>
                         </div>
                       </div>
                       <p className="text-[11px] text-muted">
@@ -191,8 +207,22 @@ export function ProductDetailModal({
                       </p>
                     </div>
                   )
+                ) : viewMode === 'zoom' ? (
+                  <div
+                    className="w-full h-full cursor-crosshair transition-transform duration-150 ease-out"
+                    style={{
+                      transform: 'scale(1.45)',
+                      transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                    }}
+                  >
+                    <ArtworkRenderer artType={product.artwork_key} />
+                  </div>
                 ) : (
-                  <ArtworkRenderer artType={product.artwork_key} isZoomed={viewMode === 'zoom'} />
+                  <TiltPlate maxTilt={9} perspective={1000} glare scaleOnHover={1.01} className="w-full h-full rounded-2xl">
+                    <div className="w-full h-full rounded-2xl overflow-hidden shadow-atelier">
+                      <ArtworkRenderer artType={product.artwork_key} />
+                    </div>
+                  </TiltPlate>
                 )}
               </div>
 

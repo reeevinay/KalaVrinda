@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { Product } from '@/db/types';
 import { ArtworkRenderer } from './ArtworkRenderer';
+import { TiltPlate } from './TiltPlate';
 
 interface CatalogGridProps {
   products: Product[];
@@ -149,23 +150,29 @@ export function CatalogGrid({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {filteredProducts.map((product) => {
+          {filteredProducts.map((product, idx) => {
             const isPoshak = product.category === 'poshak' || (product.variants && product.variants.some((v) => v.label.includes('Size')));
             const isSaved = wishlist.includes(product.id);
 
             return (
               <article
-                key={product.id}
+                key={`${product.id}-${activeCategory}-${activeSubFilter}`}
                 onClick={() => onOpenProduct(product.id)}
-                className="atelier-card cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted overflow-hidden flex flex-col justify-between"
+                style={{ animationDelay: `${Math.min(idx * 55, 330)}ms` }}
+                className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-square bg-sandstone p-3.5">
-                    <div className="w-full h-full rounded-xl overflow-hidden border border-ink/8">
-                      <ArtworkRenderer artType={product.artwork_key} />
-                    </div>
+                    <TiltPlate maxTilt={6} scaleOnHover={1.02} glare className="w-full h-full rounded-xl">
+                      <div className="w-full h-full rounded-xl overflow-hidden border border-ink/8 shadow-sm">
+                        <ArtworkRenderer
+                          artType={product.artwork_key}
+                          className="group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </TiltPlate>
 
-                    <span className="absolute top-5 left-5 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10">
+                    <span className="absolute top-5 left-5 z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10 shadow-sm">
                       {product.sub_category}
                     </span>
 
@@ -177,9 +184,9 @@ export function CatalogGrid({
                       }}
                       aria-pressed={isSaved}
                       aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
-                      className={`absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center transition-colors border ${
+                      className={`absolute top-5 right-5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 border shadow-sm ${
                         isSaved
-                          ? 'bg-vermilion text-white border-vermilion'
+                          ? 'bg-vermilion text-white border-vermilion scale-105'
                           : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
                       }`}
                     >

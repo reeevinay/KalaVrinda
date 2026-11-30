@@ -119,11 +119,11 @@ export function InfoModal({ isOpen, topic, onClose }: InfoModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="infoModalTitle"
-      className="dialog-backdrop fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="dialog-panel w-full sm:max-w-xl bg-surface rounded-t-3xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-sheet border border-ink/12"
+        className="animate-modal-in w-full sm:max-w-xl bg-surface rounded-t-3xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-sheet border border-ink/12"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-ink/10">

@@ -226,11 +226,11 @@ export function CartDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="cartDrawerTitle"
-      className="dialog-backdrop fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex justify-end"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex justify-end"
       onClick={onClose}
     >
       <div
-        className="dialog-panel w-full max-w-md bg-surface h-full flex flex-col shadow-sheet border-l border-ink/12"
+        className="animate-drawer-in w-full max-w-md bg-surface h-full flex flex-col shadow-sheet border-l border-ink/12"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Bag Header */}
@@ -269,7 +269,9 @@ export function CartDrawer({
             </p>
             <div className="w-full h-1.5 bg-sandstone rounded-full overflow-hidden mt-2">
               <div
-                className="h-full bg-mayur transition-all duration-300"
+                className={`h-full transition-all duration-500 ${
+                  isFreeShipping && subtotal > 0 ? 'zari-shimmer-bar' : 'bg-mayur'
+                }`}
                 style={{ width: `${progressPct}%` }}
               />
             </div>
