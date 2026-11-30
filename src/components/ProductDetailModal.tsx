@@ -156,16 +156,18 @@ export function ProductDetailModal({
                 onMouseLeave={() => {
                   if (viewMode === 'zoom') setZoomOrigin({ x: 50, y: 50 });
                 }}
-                className="aspect-square rounded-2xl overflow-hidden border border-ink/12 bg-sandstone flex items-center justify-center relative"
+                className={`aspect-square rounded-2xl border border-ink/12 bg-sandstone flex items-center justify-center relative ${
+                  viewMode === 'zoom' ? 'overflow-hidden' : 'p-4'
+                }`}
               >
                 {viewMode === 'scale' ? (
                   isMandala ? (
-                    <div className="w-full h-full bg-sandstone flex flex-col items-center justify-between p-5">
+                    <div className="w-full h-full bg-sandstone flex flex-col items-center justify-between p-3">
                       <span className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                         Wall Proportion Reference
                       </span>
-                      <TiltPlate maxTilt={10} perspective={1000} glare className="w-40 h-40 rounded-xl my-auto">
-                        <div className="w-full h-full rounded-xl overflow-hidden border-4 border-ink/80 shadow-lifted">
+                      <TiltPlate maxTilt={15} perspective={800} scaleOnHover={1.05} glare className="w-44 h-44 rounded-xl my-auto">
+                        <div className="w-full h-full rounded-xl overflow-hidden border-4 border-ink/85 shadow-lifted">
                           <ArtworkRenderer artType={product.artwork_key} />
                         </div>
                       </TiltPlate>
@@ -175,7 +177,7 @@ export function ProductDetailModal({
                       </div>
                     </div>
                   ) : (
-                    <div className="w-full h-full bg-surface p-5 flex flex-col justify-between">
+                    <div className="w-full h-full bg-surface rounded-xl p-4 flex flex-col justify-between">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-mayur">
                           Ghera Reference
@@ -211,15 +213,15 @@ export function ProductDetailModal({
                   <div
                     className="w-full h-full cursor-crosshair transition-transform duration-150 ease-out"
                     style={{
-                      transform: 'scale(1.45)',
+                      transform: 'scale(1.55)',
                       transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                     }}
                   >
                     <ArtworkRenderer artType={product.artwork_key} />
                   </div>
                 ) : (
-                  <TiltPlate maxTilt={9} perspective={1000} glare scaleOnHover={1.01} className="w-full h-full rounded-2xl">
-                    <div className="w-full h-full rounded-2xl overflow-hidden shadow-atelier">
+                  <TiltPlate maxTilt={15} perspective={850} glare scaleOnHover={1.03} className="w-full h-full rounded-xl">
+                    <div className="w-full h-full rounded-xl overflow-hidden border border-ink/15 shadow-lifted">
                       <ArtworkRenderer artType={product.artwork_key} />
                     </div>
                   </TiltPlate>

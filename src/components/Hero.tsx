@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { ArtworkRenderer } from './ArtworkRenderer';
 import { TiltPlate } from './TiltPlate';
 
@@ -11,40 +11,91 @@ interface HeroProps {
 }
 
 export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroProps) {
-  const [parallax, setParallax] = useState({ rx: 0, ry: 0, scrollY: 0 });
-  const [motionEnabled, setMotionEnabled] = useState(false);
+  const mandalaWrapRef = useRef<HTMLDivElement | null>(null);
+  const ringOuterRef = useRef<HTMLDivElement | null>(null);
+  const ringInnerRef = useRef<HTMLDivElement | null>(null);
+  const motionRef = useRef({
+    enabled: false,
+    targetRx: 0,
+    targetRy: 0,
+    rx: 0,
+    ry: 0,
+    scrollY: 0,
+    rafId: 0 as number,
+    running: false,
+  });
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
-    setMotionEnabled(!reduced && finePointer);
+    const m = motionRef.current;
+    m.enabled = !reduced && finePointer;
 
     if (reduced) return;
 
     const handleScroll = () => {
-      setParallax((prev) => ({ ...prev, scrollY: Math.min(window.scrollY * 0.14, 70) }));
+      m.scrollY = Math.min(window.scrollY * 0.14, 70);
+      if (mandalaWrapRef.current) {
+        mandalaWrapRef.current.style.transform = `translateY(calc(-50% + ${m.scrollY}px))`;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (m.rafId) cancelAnimationFrame(m.rafId);
+    };
   }, []);
 
+  const startParallaxLoop = () => {
+    const m = motionRef.current;
+    if (m.running) return;
+    m.running = true;
+
+    const tick = () => {
+      const lerp = 0.1;
+      m.rx += (m.targetRx - m.rx) * lerp;
+      m.ry += (m.targetRy - m.ry) * lerp;
+
+      if (ringOuterRef.current) {
+        ringOuterRef.current.style.transform = `perspective(1000px) rotateX(${m.rx.toFixed(
+          2
+        )}deg) rotateY(${m.ry.toFixed(2)}deg) translateZ(10px)`;
+      }
+      if (ringInnerRef.current) {
+        ringInnerRef.current.style.transform = `perspective(1000px) rotateX(${(m.rx * 1.45).toFixed(
+          2
+        )}deg) rotateY(${(m.ry * 1.45).toFixed(2)}deg) translateZ(65px)`;
+      }
+
+      if (Math.abs(m.targetRx - m.rx) > 0.03 || Math.abs(m.targetRy - m.ry) > 0.03) {
+        m.rafId = requestAnimationFrame(tick);
+      } else {
+        m.running = false;
+      }
+    };
+
+    m.rafId = requestAnimationFrame(tick);
+  };
+
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!motionEnabled) return;
+    const m = motionRef.current;
+    if (!m.enabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax((prev) => ({
-      ...prev,
-      rx: -py * 8,
-      ry: px * 10,
-    }));
+    m.targetRx = -py * 14;
+    m.targetRy = px * 16;
+    startParallaxLoop();
   };
 
   const handleHeroMouseLeave = () => {
-    if (!motionEnabled) return;
-    setParallax((prev) => ({ ...prev, rx: 0, ry: 0 }));
+    const m = motionRef.current;
+    if (!m.enabled) return;
+    m.targetRx = 0;
+    m.targetRy = 0;
+    startParallaxLoop();
   };
 
   return (
@@ -54,40 +105,47 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
       onMouseLeave={handleHeroMouseLeave}
       className="relative overflow-hidden bg-mayur text-khadi border-b border-zari/25"
     >
-      {/* Subtle Mayur & Sacred Geometry Linework with Light-3D Depth */}
+      {/* Multi-Layer 3D Sacred Geometry Linework */}
       <div
-        className="pointer-events-none absolute -right-24 sm:-right-10 top-1/2 opacity-15 sm:opacity-20 transition-transform duration-300 ease-out"
-        style={{
-          transform: `translateY(calc(-50% + ${parallax.scrollY}px)) perspective(1000px) rotateX(${parallax.rx.toFixed(
-            2
-          )}deg) rotateY(${parallax.ry.toFixed(2)}deg)`,
-        }}
+        ref={mandalaWrapRef}
+        className="pointer-events-none absolute -right-24 sm:-right-10 top-1/2 -translate-y-1/2 opacity-20 sm:opacity-25 preserve-3d"
         aria-hidden="true"
       >
-        <svg viewBox="0 0 600 600" className="w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] text-zari-light" fill="none">
-          <g className="mandala-ring-cw">
-            <circle cx="300" cy="300" r="275" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6" />
-            <circle cx="300" cy="300" r="245" stroke="currentColor" strokeWidth="1.2" />
-            <g stroke="currentColor" strokeWidth="1">
-              <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
-              <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
-              <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
-              <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
-              <g transform="rotate(45 300 300)">
-                <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
-                <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
-                <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
-                <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
+        <div className="relative w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] preserve-3d">
+          {/* Outer Depth Plane */}
+          <div ref={ringOuterRef} className="absolute inset-0 preserve-3d">
+            <svg viewBox="0 0 600 600" className="w-full h-full text-zari-light" fill="none">
+              <g className="mandala-ring-cw">
+                <circle cx="300" cy="300" r="275" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6" />
+                <circle cx="300" cy="300" r="245" stroke="currentColor" strokeWidth="1.2" />
+                <g stroke="currentColor" strokeWidth="1">
+                  <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
+                  <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
+                  <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
+                  <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
+                  <g transform="rotate(45 300 300)">
+                    <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
+                    <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
+                    <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
+                    <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
+                  </g>
+                </g>
               </g>
-            </g>
-          </g>
-          <g className="mandala-ring-ccw">
-            <circle cx="300" cy="300" r="180" stroke="currentColor" strokeWidth="1.2" />
-            <polygon points="300,130 447,385 153,385" stroke="currentColor" strokeWidth="1" />
-            <polygon points="300,470 447,215 153,215" stroke="currentColor" strokeWidth="1" />
-            <circle cx="300" cy="300" r="85" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 4" />
-          </g>
-        </svg>
+            </svg>
+          </div>
+
+          {/* Inner Elevated Depth Plane */}
+          <div ref={ringInnerRef} className="absolute inset-0 preserve-3d">
+            <svg viewBox="0 0 600 600" className="w-full h-full text-zari-light" fill="none">
+              <g className="mandala-ring-ccw">
+                <circle cx="300" cy="300" r="180" stroke="currentColor" strokeWidth="1.3" />
+                <polygon points="300,130 447,385 153,385" stroke="currentColor" strokeWidth="1.1" />
+                <polygon points="300,470 447,215 153,215" stroke="currentColor" strokeWidth="1.1" />
+                <circle cx="300" cy="300" r="85" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 4" />
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
@@ -123,14 +181,14 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
               <button
                 type="button"
                 onClick={() => onSelectCategory('mandala')}
-                className="px-6 py-3 rounded-full bg-zari text-ink font-semibold text-xs sm:text-sm hover:bg-zari-light active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-khadi shadow-sm"
+                className="px-6 py-3 rounded-full bg-zari text-ink font-semibold text-xs sm:text-sm hover:bg-zari-light active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-khadi shadow-sm"
               >
                 Browse Mandala Art
               </button>
               <button
                 type="button"
                 onClick={() => onSelectCategory('poshak')}
-                className="px-6 py-3 rounded-full bg-mayur-dark/80 hover:bg-mayur-dark text-khadi border border-khadi/30 font-semibold text-xs sm:text-sm active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zari-light"
+                className="px-6 py-3 rounded-full bg-mayur-dark/80 hover:bg-mayur-dark text-khadi border border-khadi/30 font-semibold text-xs sm:text-sm active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-zari-light"
               >
                 Shop Krishna Poshak
               </button>
@@ -171,13 +229,14 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
 
           {/* Right Featured Pair Frame with Tactile 3D Tilt */}
           <div className="lg:col-span-5 animate-fade-up" style={{ animationDelay: '160ms' }}>
-            <TiltPlate maxTilt={5} scaleOnHover={1.01} className="max-w-md mx-auto lg:ml-auto rounded-2xl">
-              <div className="bg-surface text-ink rounded-2xl p-3.5 sm:p-4 border border-zari/35 shadow-sheet">
-                <div className="grid grid-cols-2 gap-3">
+            <TiltPlate maxTilt={10} perspective={900} scaleOnHover={1.025} className="max-w-md mx-auto lg:ml-auto rounded-2xl">
+              <div className="bg-surface text-ink rounded-2xl p-3.5 sm:p-4 border border-zari/40 shadow-sheet preserve-3d">
+                <div className="grid grid-cols-2 gap-3 preserve-3d">
                   <button
                     type="button"
                     onClick={() => onOpenProduct('mnd-01')}
-                    className="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur transition-all duration-300 silk-transition hover:-translate-y-1 hover:shadow-lifted"
+                    style={{ transform: 'translateZ(18px)' }}
                   >
                     <div className="aspect-square overflow-hidden bg-sandstone">
                       <ArtworkRenderer
@@ -194,7 +253,8 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
                   <button
                     type="button"
                     onClick={() => onOpenProduct('psk-01')}
-                    className="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur transition-all duration-300 silk-transition hover:-translate-y-1 hover:shadow-lifted"
+                    style={{ transform: 'translateZ(18px)' }}
                   >
                     <div className="aspect-square overflow-hidden bg-sandstone">
                       <ArtworkRenderer

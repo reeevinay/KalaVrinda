@@ -117,6 +117,16 @@ body {
   transform-style: preserve-3d;
 }
 
+.glass-bar {
+  background: rgba(248, 244, 236, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.silk-transition {
+  transition-timing-function: var(--ease-silk);
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

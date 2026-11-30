@@ -37,7 +37,7 @@ export function Header({
   return (
     <>
       {/* Sticky Navigation Header */}
-      <header className="sticky top-0 z-40 glass-bar border-b border-ink/10 transition-shadow duration-200">
+      <header className="sticky top-0 z-40 bg-khadi/95 glass-bar border-b border-ink/10 shadow-sm transition-all duration-300">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-2">
             {/* Brand Mark */}

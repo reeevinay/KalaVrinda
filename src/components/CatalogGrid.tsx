@@ -76,7 +76,7 @@ export function CatalogGrid({
   const subFilters = SUB_FILTERS_MAP[activeCategory] || ['All'];
 
   return (
-    <main id="catalogSection" className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <main id="catalogSection" className="relative z-0 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12">
       {/* Section Heading & Sorting */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
         <div>
@@ -156,54 +156,58 @@ export function CatalogGrid({
 
             return (
               <article
-                key={`${product.id}-${activeCategory}-${activeSubFilter}`}
+                key={product.id}
                 onClick={() => onOpenProduct(product.id)}
                 style={{ animationDelay: `${Math.min(idx * 55, 330)}ms` }}
-                className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted overflow-hidden flex flex-col justify-between"
+                className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-square bg-sandstone p-3.5">
-                    <TiltPlate maxTilt={6} scaleOnHover={1.02} glare className="w-full h-full rounded-xl">
-                      <div className="w-full h-full rounded-xl overflow-hidden border border-ink/8 shadow-sm">
+                  <div className="relative aspect-square bg-sandstone p-3.5 rounded-t-2xl preserve-3d">
+                    <TiltPlate maxTilt={12} perspective={800} scaleOnHover={1.04} glare className="w-full h-full rounded-xl">
+                      <div className="w-full h-full rounded-xl overflow-hidden border border-ink/10">
                         <ArtworkRenderer
                           artType={product.artwork_key}
-                          className="group-hover:scale-[1.03]"
+                          className="group-hover:scale-[1.04]"
                         />
                       </div>
-                    </TiltPlate>
 
-                    <span className="absolute top-5 left-5 z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10 shadow-sm">
-                      {product.sub_category}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleWishlist(product.id);
-                      }}
-                      aria-pressed={isSaved}
-                      aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
-                      className={`absolute top-5 right-5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 border shadow-sm ${
-                        isSaved
-                          ? 'bg-vermilion text-white border-vermilion scale-105'
-                          : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
-                      }`}
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        fill={isSaved ? 'currentColor' : 'none'}
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        viewBox="0 0 24 24"
+                      <span
+                        className="pointer-events-none absolute top-2 left-2 z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10 shadow-sm"
+                        style={{ transform: 'translateZ(26px)' }}
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M12 20.5l-1.45-1.32C5.4 14.5 2 11.4 2 7.6 2 4.5 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.55 11.58L12 20.5z"
-                        />
-                      </svg>
-                    </button>
+                        {product.sub_category}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleWishlist(product.id);
+                        }}
+                        aria-pressed={isSaved}
+                        aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
+                        style={{ transform: 'translateZ(26px)' }}
+                        className={`absolute top-2 right-2 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 border shadow-sm ${
+                          isSaved
+                            ? 'bg-vermilion text-white border-vermilion scale-105'
+                            : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
+                        }`}
+                      >
+                        <svg
+                          className="w-4 h-4"
+                          fill={isSaved ? 'currentColor' : 'none'}
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M12 20.5l-1.45-1.32C5.4 14.5 2 11.4 2 7.6 2 4.5 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.55 11.58L12 20.5z"
+                          />
+                        </svg>
+                      </button>
+                    </TiltPlate>
                   </div>
 
                   <div className="p-4 sm:p-5 pb-2">

@@ -22,7 +22,7 @@ export function MobileDock({
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-ink/12 px-1 py-1.5"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-khadi/95 glass-bar border-t border-ink/12 px-1 py-1.5 shadow-sheet"
     >
       <div className="grid grid-cols-5 items-center text-center">
         <button
