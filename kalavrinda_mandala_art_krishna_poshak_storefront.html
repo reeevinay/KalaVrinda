@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalaVrinda — Sacred Mandala Art &amp; Krishna Poshak</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            khadi: '#F8F4EC',
+            sandstone: '#EFE8DA',
+            surface: '#FFFDF9',
+            ink: '#1C1917',
+            muted: '#57534E',
+            mayur: {
+              DEFAULT: '#0D4F4B',
+              dark: '#083633',
+              blue: '#164E63',
+              soft: '#E6F0EF',
+            },
+            zari: {
+              DEFAULT: '#B68938',
+              light: '#D4AF63',
+              dark: '#8C6623',
+            },
+            vermilion: {
+              DEFAULT: '#9E2A2B',
+              dark: '#7A1E1F',
+              soft: '#F9ECEC',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            atelier: '0 10px 28px -12px rgba(13, 79, 75, 0.14), 0 2px 6px -1px rgba(28, 25, 23, 0.05)',
+            lifted: '0 18px 36px -14px rgba(13, 79, 75, 0.2), 0 4px 10px -2px rgba(28, 25, 23, 0.07)',
+            sheet: '0 24px 60px -15px rgba(28, 25, 23, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #F8F4EC;
+      color: #1C1917;
+      overflow-x: hidden;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes slowTurn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes counterTurn {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .mandala-ring-cw {
+      animation: slowTurn 110s linear infinite;
+      transform-origin: 300px 300px;
+    }
+    .mandala-ring-ccw {
+      animation: counterTurn 80s linear infinite;
+      transform-origin: 300px 300px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mandala-ring-cw,
+      .mandala-ring-ccw {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .glass-bar {
+      background: rgba(248, 244, 236, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .atelier-card {
+      transition: transform 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk), border-color 0.25s ease;
+    }
+    .atelier-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .dialog-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .dialog-panel {
+      transition: transform 0.28s var(--ease-silk), opacity 0.22s ease;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-ink bg-khadi pb-24 lg:pb-12 selection:bg-mayur/15 selection:text-mayur">
+
+  <!-- Top Dispatch & Atelier Strip -->
+  <div class="bg-mayur text-khadi text-[11px] sm:text-xs py-2 px-3 sm:px-6 text-center tracking-wide border-b border-zari/30">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+      <span class="uppercase tracking-[0.16em] text-zari-light font-semibold">Vrindavan &amp; Jaipur Atelier</span>
+      <span class="text-khadi/50" aria-hidden="true">|</span>
+      <span>Insured pan-India shipping on orders above <strong class="font-semibold text-zari-light">Rs. 1,499</strong></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header id="siteHeader" class="sticky top-0 z-40 glass-bar border-b border-ink/10 transition-shadow duration-200">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Mark -->
+        <a href="#top" onclick="resetToHome(event)" class="flex items-center gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur rounded-full pr-1">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mayur text-zari-light flex items-center justify-center shrink-0 border border-zari/50 transition-transform duration-300 group-hover:scale-[1.03]">
+            <svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="24" cy="24" r="19" stroke-dasharray="2 2.5" />
+              <circle cx="24" cy="24" r="13" />
+              <path d="M24 6 C27.5 13.5, 27.5 18, 24 24 C20.5 18, 20.5 13.5, 24 6 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M24 42 C27.5 34.5, 27.5 30, 24 24 C20.5 30, 20.5 34.5, 24 42 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M6 24 C13.5 20.5, 18 20.5, 24 24 C18 27.5, 13.5 27.5, 6 24 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M42 24 C34.5 20.5, 30 20.5, 24 24 C30 27.5, 34.5 27.5, 42 24 Z" fill="currentColor" fill-opacity="0.18" />
+              <circle cx="24" cy="24" r="3" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-mayur block leading-none truncate">KalaVrinda</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-muted font-medium block mt-0.5 truncate">Mandala &amp; Shringar</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary categories" class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink/80">
+          <button type="button" onclick="selectMainCategory('all', true)" class="hover:text-mayur transition-colors py-1">All Works</button>
+          <button type="button" onclick="selectMainCategory('mandala', true)" class="hover:text-mayur transition-colors py-1">Mandala Art</button>
+          <button type="button" onclick="selectMainCategory('poshak', true)" class="hover:text-mayur transition-colors py-1">Krishna Poshak</button>
+          <button type="button" onclick="selectMainCategory('combo', true)" class="hover:text-mayur transition-colors py-1">Altar Sets</button>
+          <button type="button" onclick="openSizeGuideModal()" class="hover:text-mayur transition-colors py-1">Ghera Guide</button>
+        </nav>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            id="searchToggleBtn"
+            onclick="toggleSearchBar()"
+            aria-expanded="false"
+            aria-controls="searchBarWrapper"
+            aria-label="Toggle catalog search"
+            class="p-2.5 rounded-full text-ink hover:bg-sandstone transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="wishlistFilterBtn"
+            onclick="toggleWishlistFilter()"
+            aria-pressed="false"
+            aria-label="Filter saved items"
+            class="relative p-2.5 rounded-full text-ink hover:bg-sandstone transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5l-1.45-1.32C5.4 14.5 2 11.4 2 7.6 2 4.5 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.55 11.58L12 20.5z" />
+            </svg>
+            <span id="wishlistBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-vermilion text-white text-[10px] font-bold items-center justify-center">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openCustomDrawer()"
+            class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full text-xs font-semibold border border-ink/15 bg-surface text-ink hover:border-mayur hover:text-mayur transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+          >
+            Bespoke Order
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            aria-label="Open shopping bag"
+            class="relative inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-full bg-mayur text-khadi hover:bg-mayur-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2" />
+            </svg>
+            <span class="hidden md:inline text-xs font-semibold">Bag</span>
+            <span id="headerCartBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-zari text-ink text-[11px] font-bold inline-flex items-center justify-center">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarWrapper" class="hidden pb-3">
+        <div class="relative max-w-xl mx-auto">
+          <label for="searchInput" class="sr-only">Search mandalas and Krishna poshaks</label>
+          <input
+            id="searchInput"
+            type="search"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search Mayur mandala, zardozi poshak, Laddu Gopal, gota-patti..."
+            class="w-full pl-10 pr-16 py-2.5 rounded-full bg-surface border border-ink/15 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur"
+          />
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <button type="button" onclick="clearSearch()" class="absolute right-3 top-2 px-2 py-0.5 text-xs font-medium text-muted hover:text-ink rounded-full">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Category Filter Strip -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-ink/5" role="group" aria-label="Product categories">
+        <button type="button" data-cat-pill="all" onclick="selectMainCategory('all', true)" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-mayur text-khadi">
+          All Works
+        </button>
+        <button type="button" data-cat-pill="mandala" onclick="selectMainCategory('mandala', true)" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-surface text-ink border border-ink/12 hover:border-mayur">
+          Mandala Art
+        </button>
+        <button type="button" data-cat-pill="poshak" onclick="selectMainCategory('poshak', true)" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-surface text-ink border border-ink/12 hover:border-mayur">
+          Krishna Poshak
+        </button>
+        <button type="button" data-cat-pill="combo" onclick="selectMainCategory('combo', true)" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-surface text-ink border border-ink/12 hover:border-mayur">
+          Altar &amp; Poshak Sets
+        </button>
+        <button type="button" onclick="openCustomDrawer()" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-vermilion-soft text-vermilion border border-vermilion/20 hover:bg-vermilion hover:text-white">
+          Custom Request
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-mayur text-khadi border-b border-zari/25">
+    <!-- Subtle Mayur & Sacred Geometry Linework -->
+    <div id="heroMandalaParallax" class="pointer-events-none absolute -right-24 sm:-right-10 top-1/2 -translate-y-1/2 opacity-15 sm:opacity-20 transition-transform duration-150 ease-out" aria-hidden="true">
+      <svg viewBox="0 0 600 600" class="w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] text-zari-light" fill="none">
+        <g class="mandala-ring-cw">
+          <circle cx="300" cy="300" r="275" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6" />
+          <circle cx="300" cy="300" r="245" stroke="currentColor" stroke-width="1.2" />
+          <g stroke="currentColor" stroke-width="1">
+            <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
+            <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
+            <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
+            <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
+            <g transform="rotate(45 300 300)">
+              <path d="M300 32 Q318 76 300 118 Q282 76 300 32 Z" />
+              <path d="M300 568 Q318 524 300 482 Q282 524 300 568 Z" />
+              <path d="M32 300 Q76 282 118 300 Q76 318 32 300 Z" />
+              <path d="M568 300 Q524 282 482 300 Q524 318 568 300 Z" />
+            </g>
+          </g>
+        </g>
+        <g class="mandala-ring-ccw">
+          <circle cx="300" cy="300" r="180" stroke="currentColor" stroke-width="1.2" />
+          <polygon points="300,130 447,385 153,385" stroke="currentColor" stroke-width="1" />
+          <polygon points="300,470 447,215 153,215" stroke="currentColor" stroke-width="1" />
+          <circle cx="300" cy="300" r="85" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 text-left">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-zari-light mb-3">
+            Hand-Dotted Mandalas &amp; Vrindavan Shringar
+          </p>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-khadi">
+            Sacred <span class="italic font-normal text-zari-light">Mandala</span> Art &amp; Hand-Stitched <span class="italic font-normal text-zari-light">Krishna</span> Poshak
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-base text-khadi/85 max-w-xl leading-relaxed">
+            Each mandala is hand-dotted on archival surfaces with metallic zari and acrylic pigments, paired with cotton-lined silk and zardozi poshaks tailored from Size 0 to Size 6.
+          </p>
+
+          <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="selectMainCategory('mandala', true)"
+              class="px-6 py-3 rounded-full bg-zari text-ink font-semibold text-xs sm:text-sm hover:bg-zari-light transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-khadi"
+            >
+              Browse Mandala Art
+            </button>
+            <button
+              type="button"
+              onclick="selectMainCategory('poshak', true)"
+              class="px-6 py-3 rounded-full bg-mayur-dark/80 hover:bg-mayur-dark text-khadi border border-khadi/30 font-semibold text-xs sm:text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari-light"
+            >
+              Shop Krishna Poshak
+            </button>
+            <button
+              type="button"
+              onclick="openSizeGuideModal()"
+              class="px-4 py-3 rounded-full text-khadi/85 hover:text-zari-light text-xs font-medium underline underline-offset-4 transition-colors"
+            >
+              Thakurji Ghera Guide
+            </button>
+          </div>
+
+          <!-- Factual Craft Specifications -->
+          <dl class="mt-8 pt-6 border-t border-khadi/15 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
+            <div>
+              <dt class="text-[11px] uppercase tracking-wider text-khadi/70">Mandala Surface</dt>
+              <dd class="font-serif text-lg sm:text-xl font-bold text-zari-light mt-0.5">Birch &amp; Cotton Rag</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-wider text-khadi/70">Poshak Sizing</dt>
+              <dd class="font-serif text-lg sm:text-xl font-bold text-zari-light mt-0.5">Size 0–6 (3"–12")</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-wider text-khadi/70">Inner Lining</dt>
+              <dd class="font-serif text-lg sm:text-xl font-bold text-zari-light mt-0.5">Soft Mulmul Cotton</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Featured Pair Frame -->
+        <div class="lg:col-span-5">
+          <div class="bg-surface text-ink rounded-2xl p-3.5 sm:p-4 border border-zari/35 shadow-sheet max-w-md mx-auto lg:ml-auto">
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onclick="openProductModal('mnd-01')"
+                class="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+              >
+                <div class="aspect-square overflow-hidden">
+                  <svg viewBox="0 0 320 320" class="w-full h-full transition-transform duration-500 group-hover:scale-105" fill="none" aria-hidden="true">
+                    <rect width="320" height="320" fill="#0D4F4B" />
+                    <circle cx="160" cy="160" r="132" stroke="#D4AF63" stroke-width="1.2" stroke-dasharray="2 5" />
+                    <circle cx="160" cy="160" r="110" stroke="#D4AF63" stroke-width="1.5" />
+                    <circle cx="160" cy="160" r="68" stroke="#F8F4EC" stroke-width="1" stroke-dasharray="2 4" />
+                    <circle cx="160" cy="160" r="26" fill="#164E63" stroke="#D4AF63" stroke-width="2" />
+                    <circle cx="160" cy="160" r="7" fill="#D4AF63" />
+                  </svg>
+                </div>
+                <div class="p-2.5 bg-surface">
+                  <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Mandala</p>
+                  <p class="font-serif text-base font-bold text-ink leading-tight truncate">Mayur-Chakra</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="openProductModal('psk-01')"
+                class="group text-left rounded-xl overflow-hidden bg-sandstone border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+              >
+                <div class="aspect-square overflow-hidden">
+                  <svg viewBox="0 0 320 320" class="w-full h-full transition-transform duration-500 group-hover:scale-105" fill="none" aria-hidden="true">
+                    <rect width="320" height="320" fill="#EFE8DA" />
+                    <circle cx="160" cy="174" r="108" fill="#164E63" stroke="#B68938" stroke-width="4" />
+                    <circle cx="160" cy="174" r="96" stroke="#D4AF63" stroke-width="1.2" stroke-dasharray="4 4" />
+                    <path d="M134 110 L148 142 L172 142 L186 110 L170 104 L160 118 L150 104 Z" fill="#9E2A2B" stroke="#D4AF63" stroke-width="1.8" />
+                    <circle cx="160" cy="174" r="32" fill="#EFE8DA" stroke="#B68938" stroke-width="3" />
+                  </svg>
+                </div>
+                <div class="p-2.5 bg-surface">
+                  <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Poshak</p>
+                  <p class="font-serif text-base font-bold text-ink leading-tight truncate">Morpankh Zardozi</p>
+                </div>
+              </button>
+            </div>
+            <div class="mt-3 pt-3 border-t border-ink/10 flex items-center justify-between text-xs">
+              <span class="text-muted">Tap either piece to inspect details</span>
+              <button type="button" onclick="selectMainCategory('all', true)" class="font-semibold text-mayur hover:underline">
+                View all 7 works →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Workspace -->
+  <main id="catalogSection" class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <!-- Section Heading & Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
+      <div>
+        <p id="catalogEyebrow" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion">Atelier Collection</p>
+        <div class="flex items-baseline gap-3 mt-1">
+          <h2 id="catalogTitle" class="font-serif text-2xl sm:text-4xl font-bold text-ink">All Sacred Creations</h2>
+          <span id="catalogCountLabel" class="text-xs font-medium text-muted">7 items</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <label for="sortSelect" class="text-xs font-medium text-muted">Sort by</label>
+        <select
+          id="sortSelect"
+          onchange="handleSortChange(this.value)"
+          class="bg-surface border border-ink/15 rounded-full px-3.5 py-2 text-xs font-semibold text-ink focus:outline-none focus:border-mayur"
+        >
+          <option value="featured">Curated Order</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Sub-Filter Pills -->
+    <div id="subFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4" role="group" aria-label="Sub-collections">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- Cards rendered via JS -->
+    </div>
+
+    <!-- Empty Filter / Search State -->
+    <div id="emptyState" class="hidden my-8 text-center py-14 px-5 bg-surface rounded-2xl border border-ink/10 shadow-atelier">
+      <h3 class="font-serif text-2xl font-bold text-ink">No matching pieces found</h3>
+      <p id="emptyStateReason" class="text-sm text-muted mt-1.5 max-w-md mx-auto">
+        Adjust your search query or reset filters to view the full collection.
+      </p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="mt-5 px-5 py-2.5 rounded-full bg-mayur text-khadi text-xs font-semibold hover:bg-mayur-dark transition-colors"
+      >
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Bespoke Commission Strip -->
+    <section aria-labelledby="bespokeHeading" class="mt-14 rounded-2xl bg-surface border border-ink/10 p-6 sm:p-8 shadow-atelier">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">Made-to-Order Studio</p>
+          <h3 id="bespokeHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">
+            Commission a Custom Mandala or Festival Poshak
+          </h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Specify wall dimensions, pigment tones, or exact Laddu Gopal and Radha-Krishna measurements. Our studio shares layout sketches or fabric swatches on WhatsApp before beginning work.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="openCustomDrawer()"
+            class="px-6 py-3 rounded-full bg-mayur text-khadi font-semibold text-xs sm:text-sm hover:bg-mayur-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari"
+          >
+            Start Commission Request
+          </button>
+          <button
+            type="button"
+            onclick="openSizeGuideModal()"
+            class="px-5 py-3 rounded-full bg-khadi text-ink border border-ink/15 font-semibold text-xs sm:text-sm hover:border-mayur transition-colors"
+          >
+            View Size Chart
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Grounded Atelier Footer with Mobile Dock Clearance -->
+  <footer class="bg-surface border-t border-ink/10 mt-14 pb-24 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-ink/10">
+        <div class="lg:col-span-1">
+          <span class="font-serif text-2xl font-bold text-mayur">KalaVrinda</span>
+          <p class="text-xs text-muted mt-2 leading-relaxed">
+            Hand-dotted sacred geometry mandalas and handcrafted Vrindavan poshaks designed for daily worship and calm interiors.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-3">Collections</h4>
+          <ul class="space-y-2 text-xs text-muted">
+            <li><button type="button" onclick="selectMainCategory('mandala', true)" class="hover:text-mayur transition-colors">Mandala Art</button></li>
+            <li><button type="button" onclick="selectMainCategory('poshak', true)" class="hover:text-mayur transition-colors">Krishna Poshak</button></li>
+            <li><button type="button" onclick="selectMainCategory('combo', true)" class="hover:text-mayur transition-colors">Altar &amp; Poshak Sets</button></li>
+            <li><button type="button" onclick="openCustomDrawer()" class="hover:text-mayur transition-colors">Bespoke Commissions</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-3">Sizing &amp; Care</h4>
+          <ul class="space-y-2 text-xs text-muted">
+            <li><button type="button" onclick="openSizeGuideModal()" class="hover:text-mayur transition-colors">Thakurji Size &amp; Ghera Guide</button></li>
+            <li><button type="button" onclick="openCareModal('shipping')" class="hover:text-mayur transition-colors">Packaging &amp; Insured Dispatch</button></li>
+            <li><button type="button" onclick="openCareModal('care')" class="hover:text-mayur transition-colors">Mandala &amp; Zardozi Care</button></li>
+            <li><button type="button" onclick="openCareModal('exchange')" class="hover:text-mayur transition-colors">Size Exchange &amp; Support</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-3">Studio Desk</h4>
+          <p class="text-xs text-muted leading-relaxed">
+            Mon–Sat, 10:00 AM – 7:00 PM IST<br />
+            WhatsApp Desk: +91 98290 44108<br />
+            Orders above Rs. 1,499 ship free across India.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted">
+        <p>KalaVrinda Studio — Handcrafted Mandala &amp; Shringar Works</p>
+        <p>UPI, Cards &amp; OTP-Verified Cash on Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Dock -->
+  <nav aria-label="Mobile quick navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-ink/12 px-1 py-1.5">
+    <div class="grid grid-cols-5 items-center text-center">
+      <button type="button" onclick="resetToHome(event)" data-dock="home" class="dock-btn flex flex-col items-center justify-center py-1 text-mayur font-semibold rounded-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Home</span>
+      </button>
+
+      <button type="button" onclick="selectMainCategory('mandala', true)" data-dock="mandala" class="dock-btn flex flex-col items-center justify-center py-1 text-muted rounded-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Mandalas</span>
+      </button>
+
+      <button type="button" onclick="selectMainCategory('poshak', true)" data-dock="poshak" class="dock-btn flex flex-col items-center justify-center py-1 text-muted rounded-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c2.2 0 3.8 1.8 4.2 3.8L19.5 19h-15L7.8 8.3c.4-2 2-3.8 4.2-3.8z" />
+          <path stroke-linecap="round" d="M8.5 14h7" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Poshak</span>
+      </button>
+
+      <button type="button" onclick="openCustomDrawer()" data-dock="custom" class="dock-btn flex flex-col items-center justify-center py-1 text-muted rounded-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Custom</span>
+      </button>
+
+      <button type="button" onclick="openCartDrawer()" data-dock="cart" class="dock-btn relative flex flex-col items-center justify-center py-1 text-muted rounded-xl">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2" />
+          </svg>
+          <span id="bottomCartBadge" class="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-vermilion text-white text-[9px] font-bold flex items-center justify-center">2</span>
+        </div>
+        <span class="text-[10px] mt-0.5">Bag</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PRODUCT DETAIL DIALOG / BOTTOM SHEET                               -->
+  <!-- ===================================================================== -->
+  <div
+    id="productModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="productModalTitle"
+    onclick="closeProductModal()"
+    class="dialog-backdrop fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-[2px] flex items-end md:items-center justify-center p-0 md:p-4"
+  >
+    <div
+      id="productModalPanel"
+      onclick="event.stopPropagation()"
+      class="dialog-panel w-full md:max-w-4xl bg-surface rounded-t-3xl md:rounded-2xl max-h-[92vh] overflow-y-auto shadow-sheet border border-ink/12"
+    >
+      <div class="md:hidden flex justify-center pt-3 pb-1 sticky top-0 bg-surface/95 z-20">
+        <div class="w-10 h-1 rounded-full bg-ink/20"></div>
+      </div>
+      <div id="productModalContent" class="p-4 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. BESPOKE COMMISSION DRAWER                                          -->
+  <!-- ===================================================================== -->
+  <div
+    id="customDrawerBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customDrawerTitle"
+    onclick="closeCustomDrawer()"
+    class="dialog-backdrop fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-[2px] flex justify-end"
+  >
+    <div
+      id="customDrawerPanel"
+      onclick="event.stopPropagation()"
+      class="dialog-panel w-full max-w-md bg-surface h-full overflow-y-auto p-5 sm:p-6 shadow-sheet border-l border-ink/12 flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-ink/10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion">Bespoke Studio</p>
+            <h3 id="customDrawerTitle" class="font-serif text-2xl font-bold text-ink mt-0.5">Custom Order Inquiry</h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeCustomDrawer()"
+            aria-label="Close bespoke commission drawer"
+            class="w-9 h-9 rounded-full bg-khadi hover:bg-sandstone text-ink flex items-center justify-center text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="customOrderForm" novalidate onsubmit="submitCustomOrder(event)" class="mt-5 space-y-4">
+          <div>
+            <span class="block text-xs font-semibold text-ink mb-1.5">Commission Category</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="customType" value="Custom Mandala Art" checked class="peer sr-only" onchange="toggleCustomFields(this.value)" />
+                <div class="p-3 rounded-xl border border-ink/15 bg-khadi peer-checked:bg-mayur peer-checked:text-khadi peer-checked:border-mayur text-xs font-semibold text-center transition-colors">
+                  Mandala Artwork
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="customType" value="Bespoke Krishna Poshak" class="peer sr-only" onchange="toggleCustomFields(this.value)" />
+                <div class="p-3 rounded-xl border border-ink/15 bg-khadi peer-checked:bg-mayur peer-checked:text-khadi peer-checked:border-mayur text-xs font-semibold text-center transition-colors">
+                  Krishna Poshak
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="customMandalaFields" class="space-y-3">
+            <div>
+              <label for="customMandalaSize" class="block text-xs font-semibold text-ink mb-1">Size &amp; Surface</label>
+              <select id="customMandalaSize" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-mayur">
+                <option value="18x18&quot; Stretched Canvas (Rs. 2,800 – Rs. 4,200)">18x18" Stretched Canvas (Rs. 2,800 – Rs. 4,200)</option>
+                <option value="24x24&quot; Birch &amp; Gold-Leaf Panel (Rs. 4,500 – Rs. 6,800)">24x24" Birch &amp; Gold-Leaf Panel (Rs. 4,500 – Rs. 6,800)</option>
+                <option value="36x36&quot; Altar / Wall Centerpiece (Rs. 8,500+)">36x36" Altar / Wall Centerpiece (Rs. 8,500+)</option>
+              </select>
+            </div>
+            <div>
+              <label for="customPalette" class="block text-xs font-semibold text-ink mb-1">Color Palette &amp; Notes</label>
+              <input id="customPalette" type="text" placeholder="Peacock teal, antique gold, raw ivory" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+          </div>
+
+          <div id="customPoshakFields" class="hidden space-y-3">
+            <div>
+              <label for="customDeitySize" class="block text-xs font-semibold text-ink mb-1">Deity Size &amp; Ghera</label>
+              <select id="customDeitySize" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-mayur">
+                <option value="Laddu Gopal — Size 0 to 2 (3&quot; to 6&quot; Ghera)">Laddu Gopal — Size 0 to 2 (3" to 6" Ghera)</option>
+                <option value="Laddu Gopal — Size 3 to 5 (7&quot; to 10&quot; Ghera)">Laddu Gopal — Size 3 to 5 (7" to 10" Ghera)</option>
+                <option value="Laddu Gopal Size 6+ or Radha-Krishna Jodi">Laddu Gopal Size 6+ or Radha-Krishna Jodi</option>
+              </select>
+            </div>
+            <div>
+              <label for="customFabric" class="block text-xs font-semibold text-ink mb-1">Fabric &amp; Shringar Preferences</label>
+              <input id="customFabric" type="text" placeholder="Crimson silk with zardozi border and matching mukut" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+          </div>
+
+          <div>
+            <label for="customDate" class="block text-xs font-semibold text-ink mb-1">Occasion or Needed-By Date</label>
+            <input id="customDate" type="text" placeholder="Janmashtami, home inauguration, or target date" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="customCustomerName" class="block text-xs font-semibold text-ink mb-1">Your Name *</label>
+              <input id="customCustomerName" type="text" placeholder="Ananya Sharma" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+            <div>
+              <label for="customCustomerPhone" class="block text-xs font-semibold text-ink mb-1">Mobile / WhatsApp *</label>
+              <input id="customCustomerPhone" type="tel" placeholder="9829044108" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+          </div>
+
+          <p id="customFormError" role="alert" class="hidden text-xs font-medium text-vermilion bg-vermilion-soft border border-vermilion/25 rounded-xl px-3.5 py-2.5"></p>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-mayur hover:bg-mayur-dark text-khadi font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari">
+            Submit Commission Request
+          </button>
+        </form>
+
+        <div id="customOrderSuccess" class="hidden mt-6 p-5 rounded-2xl bg-mayur-soft border border-mayur/25 text-ink">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-mayur">Inquiry Logged</p>
+          <h4 class="font-serif text-xl font-bold text-ink mt-1">We have received your request</h4>
+          <p id="customSuccessDetails" class="text-xs text-muted mt-2 leading-relaxed"></p>
+          <button type="button" onclick="resetCustomForm()" class="mt-4 px-4 py-2 rounded-full bg-mayur text-khadi text-xs font-semibold hover:bg-mayur-dark">
+            Send Another Inquiry
+          </button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-muted mt-6 pt-4 border-t border-ink/10 leading-relaxed">
+        Custom pieces are confirmed with you before production begins. Typical turnaround is 6–10 business days.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SHOPPING BAG & CHECKOUT DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="cartDrawerBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    onclick="closeCartDrawer()"
+    class="dialog-backdrop fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-[2px] flex justify-end"
+  >
+    <div
+      id="cartDrawerPanel"
+      onclick="event.stopPropagation()"
+      class="dialog-panel w-full max-w-md bg-surface h-full flex flex-col shadow-sheet border-l border-ink/12"
+    >
+      <!-- Bag Header & Free Shipping Threshold -->
+      <div class="p-5 border-b border-ink/10 bg-surface">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <h3 id="cartDrawerTitle" class="font-serif text-2xl font-bold text-ink">Shopping Bag</h3>
+            <span id="drawerCartCount" class="px-2.5 py-0.5 rounded-full bg-sandstone text-ink text-xs font-bold">2</span>
+          </div>
+          <button
+            type="button"
+            onclick="closeCartDrawer()"
+            aria-label="Close shopping bag"
+            class="w-9 h-9 rounded-full bg-khadi hover:bg-sandstone text-ink flex items-center justify-center text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="mt-3.5 p-3 rounded-xl bg-khadi border border-ink/10">
+          <p id="shippingProgressText" class="text-xs font-medium text-ink"></p>
+          <div class="w-full h-1.5 bg-sandstone rounded-full overflow-hidden mt-2">
+            <div id="shippingProgressBar" class="h-full bg-mayur transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Bag Items -->
+      <div id="cartStepItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <!-- Step 2: Delivery & Payment Details -->
+      <div id="cartStepCheckout" class="hidden flex-1 overflow-y-auto p-5 space-y-4">
+        <button type="button" onclick="switchCartStep('items')" class="text-xs font-semibold text-mayur hover:underline">
+          ← Back to bag items
+        </button>
+
+        <h4 class="font-serif text-2xl font-bold text-ink">Delivery &amp; Payment</h4>
+
+        <form id="checkoutForm" novalidate onsubmit="completeOrder(event)" class="space-y-3">
+          <div>
+            <label for="chkName" class="block text-xs font-semibold text-ink mb-1">Full Name *</label>
+            <input id="chkName" type="text" placeholder="Raghavendra Kulkarni" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="chkPhone" class="block text-xs font-semibold text-ink mb-1">10-Digit Mobile *</label>
+              <input id="chkPhone" type="tel" maxlength="14" placeholder="9829044108" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+            <div>
+              <label for="chkPin" class="block text-xs font-semibold text-ink mb-1">PIN Code *</label>
+              <input id="chkPin" type="text" inputmode="numeric" maxlength="6" placeholder="250001" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+            </div>
+          </div>
+
+          <div>
+            <label for="chkAddress" class="block text-xs font-semibold text-ink mb-1">Street Address &amp; Landmark *</label>
+            <input id="chkAddress" type="text" placeholder="House no., street, locality" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+          </div>
+
+          <div>
+            <label for="chkCity" class="block text-xs font-semibold text-ink mb-1">City &amp; State *</label>
+            <input id="chkCity" type="text" placeholder="Meerut, Uttar Pradesh" class="w-full rounded-xl bg-khadi border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-mayur" />
+          </div>
+
+          <fieldset class="pt-1">
+            <legend class="block text-xs font-semibold text-ink mb-2">Payment Method</legend>
+            <div class="space-y-2">
+              <label class="flex items-center justify-between p-3 rounded-xl bg-khadi border border-ink/15 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payMethod" value="UPI (GPay / PhonePe / Paytm)" checked class="accent-mayur" />
+                  <div>
+                    <p class="text-xs font-semibold text-ink">UPI Instant Pay</p>
+                    <p class="text-[11px] text-muted">GPay, PhonePe, Paytm, BHIM</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-mayur">Recommended</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl bg-khadi border border-ink/15 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payMethod" value="Card / NetBanking" class="accent-mayur" />
+                  <div>
+                    <p class="text-xs font-semibold text-ink">Card or NetBanking</p>
+                    <p class="text-[11px] text-muted">RuPay, Visa, Mastercard</p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl bg-khadi border border-ink/15 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payMethod" value="Cash on Delivery (OTP Verified)" class="accent-mayur" />
+                  <div>
+                    <p class="text-xs font-semibold text-ink">Cash on Delivery</p>
+                    <p class="text-[11px] text-muted">Confirmed via SMS / WhatsApp OTP</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <p id="checkoutFormError" role="alert" class="hidden text-xs font-medium text-vermilion bg-vermilion-soft border border-vermilion/25 rounded-xl px-3.5 py-2.5"></p>
+
+          <button type="submit" id="placeOrderBtn" class="w-full py-3.5 rounded-full bg-vermilion hover:bg-vermilion-dark text-white font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur">
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 3: Order Recorded -->
+      <div id="cartStepSuccess" class="hidden flex-1 overflow-y-auto p-6 text-center flex flex-col items-center justify-center">
+        <div class="w-12 h-12 rounded-full bg-mayur-soft text-mayur border border-mayur/25 flex items-center justify-center text-lg font-bold mb-3">
+          ✓
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">Order Recorded</p>
+        <h4 class="font-serif text-3xl font-bold text-ink mt-1">Thank you for your order</h4>
+        <p id="orderSummaryText" class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed max-w-xs"></p>
+        <div class="mt-5 p-3.5 rounded-xl bg-khadi border border-ink/12 w-full text-left text-xs space-y-1">
+          <p class="text-muted">Reference ID: <strong id="orderRefId" class="text-ink">#KV-10000</strong></p>
+          <p class="text-muted">Dispatch updates: <span class="text-ink font-medium">Sent to registered mobile</span></p>
+        </div>
+        <button type="button" onclick="finishAndCloseCart()" class="mt-6 w-full py-3 rounded-full bg-mayur hover:bg-mayur-dark text-khadi font-semibold text-sm transition-colors">
+          Back to Collection
+        </button>
+      </div>
+
+      <!-- Bag Totals Footer -->
+      <div id="cartFooter" class="p-5 bg-surface border-t border-ink/10 space-y-3">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-muted">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-ink">Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Insured Shipping</span>
+            <span id="cartShipping" class="font-semibold text-mayur">FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-ink pt-2 border-t border-ink/10">
+            <span>Total</span>
+            <span id="cartTotal">Rs. 0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="proceedCheckoutBtn"
+          onclick="switchCartStep('checkout')"
+          class="w-full py-3.5 rounded-full bg-mayur hover:bg-mayur-dark text-khadi font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. THAKURJI SIZE & CARE REFERENCE DIALOG                              -->
+  <!-- ===================================================================== -->
+  <div
+    id="infoModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="infoModalTitle"
+    onclick="closeInfoModal()"
+    class="dialog-backdrop fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div
+      id="infoModalPanel"
+      onclick="event.stopPropagation()"
+      class="dialog-panel w-full sm:max-w-xl bg-surface rounded-t-3xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-sheet border border-ink/12"
+    >
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-ink/10">
+        <div>
+          <p id="infoModalEyebrow" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">Atelier Reference</p>
+          <h3 id="infoModalTitle" class="font-serif text-2xl font-bold text-ink mt-0.5">Thakurji Size &amp; Ghera Guide</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeInfoModal()"
+          aria-label="Close reference dialog"
+          class="w-9 h-9 rounded-full bg-khadi hover:bg-sandstone text-ink flex items-center justify-center text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="infoModalBody" class="mt-4 text-sm text-ink space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
+    <div class="px-4 py-2.5 rounded-full bg-ink text-khadi text-xs font-medium shadow-sheet flex items-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-zari-light"></span>
+      <span id="toastMessage">Updated bag</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & CONTROLLER                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'kalavrinda_state_v1';
+    const FREE_SHIPPING_THRESHOLD = 1499;
+
+    const PRODUCTS = [
+      {
+        id: 'mnd-01',
+        category: 'mandala',
+        subCategory: 'Dot & Zari',
+        title: 'Mayur-Chakra Sacred Dot Mandala',
+        subtitle: 'Hand-dotted acrylic and metallic zari on birch ply with UV matte seal',
+        basePrice: 1899,
+        rating: 4.9,
+        reviews: 64,
+        badge: 'Original Work',
+        artType: 'mandala-peacock',
+        mediumNote: 'Hand-placed acrylic dots & metallic gold pigment; wipe gently with a dry soft cloth.',
+        description: 'Built outward from a peacock-teal bindu using layered dot spacing and fine zari rings. Sized for pooja room walls, entry niches, or quiet study corners.',
+        variants: [
+          { label: '12x12" Birch Board', priceDelta: 0, note: 'Keyhole wall mount on back' },
+          { label: '18x18" Framed Canvas', priceDelta: 1100, note: 'Teak-toned frame with brass accent' },
+          { label: '24x24" Collector Edition', priceDelta: 2600, note: 'Signed archival panel with care card' }
+        ]
+      },
+      {
+        id: 'psk-01',
+        category: 'poshak',
+        subCategory: 'Zardozi Silk',
+        title: 'Vrindavan Morpankh Zardozi Poshak',
+        subtitle: 'Peacock-blue raw silk with dabka feather border and cotton mulmul lining',
+        basePrice: 899,
+        rating: 5.0,
+        reviews: 112,
+        badge: 'Zardozi Craft',
+        artType: 'poshak-morpankh',
+        mediumNote: 'Soft cotton mulmul inner lining with adjustable waist tie and matching choli.',
+        description: 'Tailored by Vrindavan karigars with a circular ghera skirt, peacock-feather zardozi trim, and soft inner cotton that sits comfortably against Thakurji.',
+        sizes: [
+          { label: 'Size 0 (3")', diameter: '3" ghera — fits miniature ~1.5" Thakurji', priceDelta: -150 },
+          { label: 'Size 2 (6")', diameter: '6" ghera — fits standard small Laddu Gopal', priceDelta: 0 },
+          { label: 'Size 3 (7")', diameter: '7" ghera — fits medium home altar idol', priceDelta: 100 },
+          { label: 'Size 4 (8.5")', diameter: '8.5" ghera — fits medium-large idol', priceDelta: 220 },
+          { label: 'Size 5 (10")', diameter: '10" ghera — fits large singhasan idol', priceDelta: 350 },
+          { label: 'Size 6 (12")', diameter: '12" ghera — fits grand temple-scale idol', priceDelta: 500 }
+        ],
+        addons: [
+          { id: 'pagdi', label: 'Matching Zardozi Pagdi / Mukut', price: 199 },
+          { id: 'bansuri', label: 'Bansuri & Pearl Mala Pair', price: 149 }
+        ]
+      },
+      {
+        id: 'mnd-02',
+        category: 'mandala',
+        subCategory: 'Sacred Geometry',
+        title: 'Surya-Bindu Vermilion & Gold Mandala',
+        subtitle: 'Warm vermilion and antique gold radial geometry on textured board',
+        basePrice: 1599,
+        rating: 4.8,
+        reviews: 47,
+        badge: 'Hand-Dotted',
+        artType: 'mandala-surya',
+        mediumNote: 'Sealed with water-resistant varnish; avoid direct prolonged sunlight.',
+        description: 'Centered around concentric solar petals and fine gold pin-dots. Brings warm contrast against neutral plaster or wooden altar backdrops.',
+        variants: [
+          { label: '12x12" Birch Board', priceDelta: 0, note: 'Ready to hang or rest on ledge' },
+          { label: '18x18" Framed Canvas', priceDelta: 950, note: 'Walnut finish outer frame' },
+          { label: '24x24" Collector Edition', priceDelta: 2300, note: 'Raised gold-leaf ring detailing' }
+        ]
+      },
+      {
+        id: 'psk-02',
+        category: 'poshak',
+        subCategory: 'Brocade & Gota',
+        title: 'Radha-Rani Crimson Gota-Patti Poshak',
+        subtitle: 'Crimson weave with golden gota-patti border and breathable cotton lining',
+        basePrice: 749,
+        rating: 4.9,
+        reviews: 89,
+        badge: 'Popular Fit',
+        artType: 'poshak-radharani',
+        mediumNote: 'Lightweight brocade with soft cotton backing and easy touch-fastener choli.',
+        description: 'Designed with clean pleat fall and metallic gota edging suited for festival days, ekadashi shringar, and family gatherings.',
+        sizes: [
+          { label: 'Size 0 (3")', diameter: '3" ghera — fits miniature ~1.5" Thakurji', priceDelta: -100 },
+          { label: 'Size 2 (6")', diameter: '6" ghera — fits standard small Laddu Gopal', priceDelta: 0 },
+          { label: 'Size 3 (7")', diameter: '7" ghera — fits medium home altar idol', priceDelta: 90 },
+          { label: 'Size 4 (8.5")', diameter: '8.5" ghera — fits medium-large idol', priceDelta: 180 },
+          { label: 'Size 5 (10")', diameter: '10" ghera — fits large singhasan idol', priceDelta: 290 },
+          { label: 'Size 6 (12")', diameter: '12" ghera — fits grand temple-scale idol', priceDelta: 420 }
+        ],
+        addons: [
+          { id: 'pagdi', label: 'Matching Gota-Patti Pagdi / Mukut', price: 199 },
+          { id: 'bansuri', label: 'Bansuri & Bead Mala Pair', price: 149 }
+        ]
+      },
+      {
+        id: 'cmb-01',
+        category: 'combo',
+        subCategory: 'Altar Sets',
+        title: 'Altar Backdrop Mandala & Poshak Set',
+        subtitle: '14" peacock-gold mandala plaque paired with a matching crimson poshak',
+        basePrice: 2199,
+        rating: 5.0,
+        reviews: 38,
+        badge: 'Paired Set',
+        artType: 'combo-janmashtami',
+        mediumNote: 'Coordinated palette across wall plaque and deity dress; saves Rs. 499 vs separate.',
+        description: 'Pairs a 14-inch hand-finished peacock-gold mandala backdrop with a matching poshak so your home altar reads as one cohesive composition.',
+        sizes: [
+          { label: 'Size 2 (6")', diameter: '14" Mandala + 6" Ghera Poshak', priceDelta: 0 },
+          { label: 'Size 3 (7")', diameter: '14" Mandala + 7" Ghera Poshak', priceDelta: 120 },
+          { label: 'Size 4 (8.5")', diameter: '14" Mandala + 8.5" Ghera Poshak', priceDelta: 250 },
+          { label: 'Size 5 (10")', diameter: '14" Mandala + 10" Ghera Poshak', priceDelta: 380 }
+        ],
+        addons: [
+          { id: 'pagdi', label: 'Matching Mukut & Patka Set', price: 199 },
+          { id: 'bansuri', label: 'Bansuri & Mala Set', price: 149 }
+        ]
+      },
+      {
+        id: 'psk-03',
+        category: 'poshak',
+        subCategory: 'Winter Velvet',
+        title: 'Saffron & Maroon Velvet Winter Poshak',
+        subtitle: 'Plush velvet outer with warm fleece lining and zari edge trim',
+        basePrice: 549,
+        rating: 4.8,
+        reviews: 73,
+        badge: 'Winter Lining',
+        artType: 'poshak-velvet',
+        mediumNote: 'Brushed soft inner lining tailored for winter months and cooler evenings.',
+        description: 'A warm winter poshak in saffron-amber and maroon velvet with a clean zari border and secure tie closure.',
+        sizes: [
+          { label: 'Size 0 (3")', diameter: '3" ghera — fits miniature ~1.5" Thakurji', priceDelta: -80 },
+          { label: 'Size 2 (6")', diameter: '6" ghera — fits standard small Laddu Gopal', priceDelta: 0 },
+          { label: 'Size 3 (7")', diameter: '7" ghera — fits medium home altar idol', priceDelta: 70 },
+          { label: 'Size 4 (8.5")', diameter: '8.5" ghera — fits medium-large idol', priceDelta: 140 },
+          { label: 'Size 5 (10")', diameter: '10" ghera — fits large singhasan idol', priceDelta: 220 },
+          { label: 'Size 6 (12")', diameter: '12" ghera — fits grand temple-scale idol', priceDelta: 320 }
+        ],
+        addons: [
+          { id: 'pagdi', label: 'Matching Velvet Mukut', price: 199 },
+          { id: 'bansuri', label: 'Bansuri & Mala Pair', price: 149 }
+        ]
+      },
+      {
+        id: 'mnd-03',
+        category: 'mandala',
+        subCategory: 'Lotus & Ink',
+        title: 'Padma-Shanti Khadi & Indigo Lotus Mandala',
+        subtitle: 'Fine-line botanical lotus mandala on archival 300 GSM cotton rag',
+        basePrice: 1399,
+        rating: 4.9,
+        reviews: 52,
+        badge: 'Archival Rag',
+        artType: 'mandala-lotus',
+        mediumNote: 'Archival pigment ink on acid-free cotton paper; frame behind glass or acrylic.',
+        description: 'Sixteen-petal lotus geometry drawn with fine archival ink in indigo, vermilion, and antique gold for calm bedrooms and reading spaces.',
+        variants: [
+          { label: '12x12" Mounted Rag', priceDelta: 0, note: 'Mounted on rigid archival backing' },
+          { label: '18x18" Framed Edition', priceDelta: 899, note: 'Natural wood frame with clear acrylic' },
+          { label: '24x24" Gold-Accented Original', priceDelta: 2100, note: 'Hand-highlighted with gold pigment' }
+        ]
+      }
+    ];
+
+    function renderProductArtworkSVG(artType, isZoomed = false) {
+      const scaleClass = isZoomed ? 'scale-125' : 'scale-100';
+      const svgClass = `w-full h-full transition-transform duration-500 ${scaleClass}`;
+
+      switch (artType) {
+        case 'mandala-peacock':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#0D4F4B" />
+              <circle cx="160" cy="160" r="138" stroke="#D4AF63" stroke-width="1" stroke-dasharray="2 5" />
+              <circle cx="160" cy="160" r="122" stroke="#D4AF63" stroke-width="1.4" />
+              ${Array.from({ length: 24 }).map((_, i) => `
+                <g transform="rotate(${i * 15} 160 160)">
+                  <circle cx="160" cy="44" r="2.6" fill="#D4AF63" />
+                  <circle cx="160" cy="56" r="1.8" fill="#8CD6CF" />
+                  <path d="M160 64 Q167 83 160 98 Q153 83 160 64 Z" stroke="#D4AF63" stroke-width="1" fill="#164E63" fill-opacity="0.45" />
+                </g>
+              `).join('')}
+              ${Array.from({ length: 12 }).map((_, i) => `
+                <g transform="rotate(${i * 30} 160 160)">
+                  <path d="M160 98 C172 115, 172 131, 160 142 C148 131, 148 115, 160 98 Z" stroke="#D4AF63" stroke-width="1.1" fill="#8CD6CF" fill-opacity="0.16" />
+                  <circle cx="160" cy="118" r="3" fill="#D4AF63" />
+                </g>
+              `).join('')}
+              <circle cx="160" cy="160" r="32" fill="#083633" stroke="#D4AF63" stroke-width="1.5" />
+              <circle cx="160" cy="160" r="18" stroke="#8CD6CF" stroke-width="1.2" stroke-dasharray="2 3" />
+              <circle cx="160" cy="160" r="7" fill="#D4AF63" />
+            </svg>`;
+
+        case 'mandala-surya':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#7A1E1F" />
+              <circle cx="160" cy="160" r="136" stroke="#D4AF63" stroke-width="1.4" />
+              <circle cx="160" cy="160" r="126" stroke="#F8F4EC" stroke-width="0.9" stroke-dasharray="3 4" />
+              ${Array.from({ length: 16 }).map((_, i) => `
+                <g transform="rotate(${i * 22.5} 160 160)">
+                  <polygon points="160,38 166,64 154,64" fill="#D4AF63" />
+                  <circle cx="160" cy="75" r="2.6" fill="#F8F4EC" />
+                  <path d="M160 83 Q171 104 160 122 Q149 104 160 83 Z" stroke="#D4AF63" stroke-width="1.1" fill="#B68938" fill-opacity="0.22" />
+                </g>
+              `).join('')}
+              <circle cx="160" cy="160" r="44" stroke="#F8F4EC" stroke-width="1.1" stroke-dasharray="2 4" />
+              <circle cx="160" cy="160" r="26" fill="#9E2A2B" stroke="#D4AF63" stroke-width="1.5" />
+              <circle cx="160" cy="160" r="8" fill="#F8F4EC" />
+            </svg>`;
+
+        case 'mandala-lotus':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#EFE8DA" />
+              <circle cx="160" cy="160" r="136" stroke="#164E63" stroke-width="1.4" />
+              <circle cx="160" cy="160" r="126" stroke="#B68938" stroke-width="1.1" stroke-dasharray="2 4" />
+              ${Array.from({ length: 16 }).map((_, i) => `
+                <g transform="rotate(${i * 22.5} 160 160)">
+                  <path d="M160 40 C171 66, 171 86, 160 104 C149 86, 149 66, 160 40 Z" stroke="#164E63" stroke-width="1.1" fill="#164E63" fill-opacity="0.08" />
+                  <circle cx="160" cy="58" r="2.2" fill="#9E2A2B" />
+                  <circle cx="160" cy="112" r="2" fill="#B68938" />
+                </g>
+              `).join('')}
+              ${Array.from({ length: 8 }).map((_, i) => `
+                <g transform="rotate(${i * 45} 160 160)">
+                  <path d="M160 116 C171 130, 171 144, 160 154 C149 144, 149 130, 160 116 Z" fill="#9E2A2B" fill-opacity="0.16" stroke="#9E2A2B" stroke-width="1.1" />
+                </g>
+              `).join('')}
+              <circle cx="160" cy="160" r="20" fill="#164E63" stroke="#B68938" stroke-width="1.8" />
+              <circle cx="160" cy="160" r="6" fill="#D4AF63" />
+            </svg>`;
+
+        case 'poshak-morpankh':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#EFE8DA" />
+              <circle cx="160" cy="174" r="114" fill="#164E63" stroke="#B68938" stroke-width="4" />
+              <circle cx="160" cy="174" r="102" stroke="#D4AF63" stroke-width="1.3" stroke-dasharray="4 4" />
+              ${Array.from({ length: 14 }).map((_, i) => `
+                <g transform="rotate(${i * (360 / 14)} 160 174)">
+                  <line x1="160" y1="140" x2="160" y2="280" stroke="#D4AF63" stroke-width="0.85" opacity="0.6" />
+                  <ellipse cx="160" cy="254" rx="7.5" ry="11" fill="#0D4F4B" stroke="#D4AF63" stroke-width="1.1" />
+                  <circle cx="160" cy="254" r="3.2" fill="#083633" />
+                  <circle cx="160" cy="253" r="1.3" fill="#D4AF63" />
+                </g>
+              `).join('')}
+              <path d="M134 110 L148 142 L172 142 L186 110 L170 104 L160 118 L150 104 Z" fill="#9E2A2B" stroke="#D4AF63" stroke-width="1.8" />
+              <circle cx="160" cy="174" r="32" fill="#EFE8DA" stroke="#B68938" stroke-width="3" />
+              <path d="M144 74 Q160 46 176 74 Z" fill="#9E2A2B" stroke="#D4AF63" stroke-width="1.6" />
+              <ellipse cx="160" cy="54" rx="5.5" ry="8" fill="#0D4F4B" stroke="#D4AF63" stroke-width="1.1" />
+            </svg>`;
+
+        case 'poshak-radharani':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#F8F4EC" />
+              <circle cx="160" cy="174" r="114" fill="#9E2A2B" stroke="#B68938" stroke-width="4" />
+              <circle cx="160" cy="174" r="102" stroke="#F8F4EC" stroke-width="1.1" stroke-dasharray="3 5" />
+              ${Array.from({ length: 16 }).map((_, i) => `
+                <g transform="rotate(${i * 22.5} 160 174)">
+                  <line x1="160" y1="140" x2="160" y2="280" stroke="#D4AF63" stroke-width="0.85" opacity="0.65" />
+                  <path d="M160 244 Q168 258 160 272 Q152 258 160 244 Z" fill="#D4AF63" />
+                  <circle cx="160" cy="233" r="2.2" fill="#F8F4EC" />
+                </g>
+              `).join('')}
+              <path d="M134 110 L148 142 L172 142 L186 110 L170 104 L160 118 L150 104 Z" fill="#0D4F4B" stroke="#D4AF63" stroke-width="1.8" />
+              <circle cx="160" cy="174" r="32" fill="#F8F4EC" stroke="#B68938" stroke-width="3" />
+              <line x1="118" y1="66" x2="202" y2="55" stroke="#B68938" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="146" cy="62" r="1.4" fill="#7A1E1F" />
+              <circle cx="160" cy="60" r="1.4" fill="#7A1E1F" />
+              <circle cx="174" cy="58" r="1.4" fill="#7A1E1F" />
+            </svg>`;
+
+        case 'poshak-velvet':
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#EFE8DA" />
+              <circle cx="160" cy="174" r="114" fill="#B68938" stroke="#7A1E1F" stroke-width="4" />
+              <circle cx="160" cy="174" r="105" stroke="#F8F4EC" stroke-width="1.6" stroke-dasharray="6 4" />
+              ${Array.from({ length: 12 }).map((_, i) => `
+                <g transform="rotate(${i * 30} 160 174)">
+                  <line x1="160" y1="140" x2="160" y2="280" stroke="#7A1E1F" stroke-width="0.9" opacity="0.55" />
+                  <circle cx="160" cy="254" r="7.5" fill="#7A1E1F" stroke="#F8F4EC" stroke-width="1.4" />
+                  <circle cx="160" cy="254" r="2.8" fill="#D4AF63" />
+                </g>
+              `).join('')}
+              <path d="M134 110 L148 142 L172 142 L186 110 L170 104 L160 118 L150 104 Z" fill="#7A1E1F" stroke="#F8F4EC" stroke-width="1.6" />
+              <circle cx="160" cy="174" r="32" fill="#EFE8DA" stroke="#7A1E1F" stroke-width="3" />
+            </svg>`;
+
+        case 'combo-janmashtami':
+        default:
+          return `
+            <svg viewBox="0 0 320 320" class="${svgClass}" fill="none" aria-hidden="true">
+              <rect width="320" height="320" fill="#0D4F4B" />
+              <circle cx="160" cy="126" r="88" stroke="#D4AF63" stroke-width="1.3" />
+              <circle cx="160" cy="126" r="74" stroke="#F8F4EC" stroke-width="0.9" stroke-dasharray="3 4" />
+              ${Array.from({ length: 16 }).map((_, i) => `
+                <g transform="rotate(${i * 22.5} 160 126)">
+                  <path d="M160 48 Q167 65 160 80 Q153 65 160 48 Z" fill="#D4AF63" fill-opacity="0.28" stroke="#D4AF63" stroke-width="1" />
+                </g>
+              `).join('')}
+              <circle cx="160" cy="218" r="72" fill="#9E2A2B" stroke="#D4AF63" stroke-width="3.5" />
+              <circle cx="160" cy="218" r="61" stroke="#F8F4EC" stroke-width="1.1" stroke-dasharray="3 3" />
+              <circle cx="160" cy="218" r="20" fill="#0D4F4B" stroke="#D4AF63" stroke-width="2" />
+            </svg>`;
+      }
+    }
+
+    const DEFAULT_STATE = {
+      activeCategory: 'all',
+      activeSubFilter: 'All',
+      wishlistOnly: false,
+      searchQuery: '',
+      sortBy: 'featured',
+      wishlist: ['mnd-01'],
+      cart: [
+        {
+          uid: 'mnd-01-0',
+          productId: 'mnd-01',
+          title: 'Mayur-Chakra Sacred Dot Mandala',
+          artType: 'mandala-peacock',
+          optionSummary: '12x12" Birch Board',
+          unitPrice: 1899,
+          qty: 1
+        },
+        {
+          uid: 'psk-01-1-pagdi',
+          productId: 'psk-01',
+          title: 'Vrindavan Morpankh Zardozi Poshak',
+          artType: 'poshak-morpankh',
+          optionSummary: 'Size 2 (6") + Pagdi',
+          unitPrice: 1098,
+          qty: 1
+        }
+      ],
+      modalSelection: {
+        productId: null,
+        selectedVariantIdx: 0,
+        selectedSizeIdx: 1,
+        selectedAddons: [],
+        viewMode: 'artwork'
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          cart: Array.isArray(parsed.cart) ? parsed.cart : structuredClone(DEFAULT_STATE.cart),
+          wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : structuredClone(DEFAULT_STATE.wishlist)
+        };
+      } catch (err) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function persistState() {
+      try {
+        const toSave = {
+          wishlist: state.wishlist,
+          cart: state.cart,
+          sortBy: state.sortBy
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        // Storage quota or private mode fallback
+      }
+    }
+
+    // Scroll elevation & subtle hero mandala shift
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('siteHeader');
+      if (header) {
+        header.classList.toggle('shadow-sm', window.scrollY > 8);
+      }
+      const heroMandala = document.getElementById('heroMandalaParallax');
+      if (heroMandala && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const y = Math.min(window.scrollY * 0.14, 70);
+        heroMandala.style.transform = `translateY(calc(-50% + ${y}px))`;
+      }
+    }, { passive: true });
+
+    // Global Escape handler for open dialogs/drawers
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('productModalBackdrop').classList.contains('hidden')) {
+        closeProductModal();
+      } else if (!document.getElementById('customDrawerBackdrop').classList.contains('hidden')) {
+        closeCustomDrawer();
+      } else if (!document.getElementById('cartDrawerBackdrop').classList.contains('hidden')) {
+        closeCartDrawer();
+      } else if (!document.getElementById('infoModalBackdrop').classList.contains('hidden')) {
+        closeInfoModal();
+      }
+    });
+
+    function syncBodyScrollLock() {
+      const anyOpen = [
+        'productModalBackdrop',
+        'customDrawerBackdrop',
+        'cartDrawerBackdrop',
+        'infoModalBackdrop'
+      ].some(id => !document.getElementById(id).classList.contains('hidden'));
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    const SUB_FILTERS_MAP = {
+      all: ['All', 'Dot & Zari', 'Sacred Geometry', 'Lotus & Ink', 'Zardozi Silk', 'Brocade & Gota', 'Winter Velvet', 'Altar Sets'],
+      mandala: ['All', 'Dot & Zari', 'Sacred Geometry', 'Lotus & Ink'],
+      poshak: ['All', 'Zardozi Silk', 'Brocade & Gota', 'Winter Velvet'],
+      combo: ['All', 'Altar Sets']
+    };
+
+    function selectMainCategory(cat, shouldScroll = false) {
+      state.activeCategory = cat;
+      state.activeSubFilter = 'All';
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const match = btn.dataset.catPill === cat;
+        btn.className = match
+          ? 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-mayur text-khadi'
+          : 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-surface text-ink border border-ink/12 hover:border-mayur';
+      });
+
+      const headingMap = {
+        all: ['Atelier Collection', 'All Sacred Creations'],
+        mandala: ['Sacred Geometry', 'Hand-Dotted Mandala Art'],
+        poshak: ['Vrindavan Shringar', 'Krishna & Laddu Gopal Poshak'],
+        combo: ['Coordinated Sets', 'Altar Backdrop & Poshak Sets']
+      };
+      const [eyebrow, title] = headingMap[cat] || headingMap.all;
+      document.getElementById('catalogEyebrow').textContent = state.wishlistOnly ? 'Saved Favourites' : eyebrow;
+      document.getElementById('catalogTitle').textContent = state.wishlistOnly ? 'Saved Creations' : title;
+
+      renderSubFilters();
+      renderProducts();
+
+      if (shouldScroll) {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderSubFilters() {
+      const container = document.getElementById('subFilterContainer');
+      const list = SUB_FILTERS_MAP[state.activeCategory] || ['All'];
+      container.innerHTML = list.map(sub => {
+        const active = state.activeSubFilter === sub;
+        return `
+          <button
+            type="button"
+            onclick="selectSubFilter('${sub.replace(/'/g, "\\'")}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors ${
+              active
+                ? 'bg-ink text-khadi font-semibold'
+                : 'bg-surface text-muted hover:text-ink border border-ink/10'
+            }"
+          >${sub}</button>
+        `;
+      }).join('');
+    }
+
+    function selectSubFilter(sub) {
+      state.activeSubFilter = sub;
+      renderSubFilters();
+      renderProducts();
+    }
+
+    function toggleWishlistFilter() {
+      state.wishlistOnly = !state.wishlistOnly;
+      const btn = document.getElementById('wishlistFilterBtn');
+      btn.setAttribute('aria-pressed', String(state.wishlistOnly));
+      btn.classList.toggle('bg-vermilion-soft', state.wishlistOnly);
+      btn.classList.toggle('text-vermilion', state.wishlistOnly);
+      selectMainCategory(state.activeCategory, false);
+    }
+
+    function toggleWishlistItem(e, productId) {
+      e.stopPropagation();
+      const idx = state.wishlist.indexOf(productId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from saved items');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to your list');
+      }
+      persistState();
+      updateWishlistBadge();
+      renderProducts();
+    }
+
+    function updateWishlistBadge() {
+      const badge = document.getElementById('wishlistBadge');
+      const count = state.wishlist.length;
+      if (count > 0) {
+        badge.textContent = String(count);
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+      }
+    }
+
+    function toggleSearchBar() {
+      const wrapper = document.getElementById('searchBarWrapper');
+      const btn = document.getElementById('searchToggleBtn');
+      const opening = wrapper.classList.contains('hidden');
+      wrapper.classList.toggle('hidden', !opening);
+      btn.setAttribute('aria-expanded', String(opening));
+      if (opening) {
+        document.getElementById('searchInput').focus();
+      }
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      state.searchQuery = '';
+      renderProducts();
+    }
+
+    function handleSortChange(val) {
+      state.sortBy = val;
+      persistState();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.wishlistOnly = false;
+      const wishBtn = document.getElementById('wishlistFilterBtn');
+      wishBtn.setAttribute('aria-pressed', 'false');
+      wishBtn.classList.remove('bg-vermilion-soft', 'text-vermilion');
+      clearSearch();
+      state.sortBy = 'featured';
+      document.getElementById('sortSelect').value = 'featured';
+      selectMainCategory('all', false);
+    }
+
+    function resetToHome(e) {
+      if (e) e.preventDefault();
+      resetFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countLabel = document.getElementById('catalogCountLabel');
+
+      let items = PRODUCTS.filter(p => {
+        const matchCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+        const matchSub = state.activeSubFilter === 'All' || p.subCategory === state.activeSubFilter;
+        const matchWish = !state.wishlistOnly || state.wishlist.includes(p.id);
+        const matchSearch =
+          !state.searchQuery ||
+          p.title.toLowerCase().includes(state.searchQuery) ||
+          p.subtitle.toLowerCase().includes(state.searchQuery) ||
+          p.subCategory.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchSub && matchWish && matchSearch;
+      });
+
+      if (state.sortBy === 'price-low') {
+        items = [...items].sort((a, b) => a.basePrice - b.basePrice);
+      } else if (state.sortBy === 'price-high') {
+        items = [...items].sort((a, b) => b.basePrice - a.basePrice);
+      } else if (state.sortBy === 'rating') {
+        items = [...items].sort((a, b) => b.rating - a.rating);
+      }
+
+      countLabel.textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        document.getElementById('emptyStateReason').textContent = state.wishlistOnly
+          ? 'No saved pieces match the active filter. Reset filters or save items from the catalog.'
+          : 'Try a different keyword or reset the category filter.';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = items.map(product => {
+        const isPoshak = Boolean(product.sizes);
+        const isSaved = state.wishlist.includes(product.id);
+        return `
+          <article
+            onclick="openProductModal('${product.id}')"
+            class="atelier-card cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div class="relative aspect-square bg-sandstone p-3.5">
+                <div class="w-full h-full rounded-xl overflow-hidden border border-ink/8">
+                  ${renderProductArtworkSVG(product.artType, false)}
+                </div>
+
+                <span class="absolute top-5 left-5 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10">
+                  ${product.badge}
+                </span>
+
+                <button
+                  type="button"
+                  onclick="toggleWishlistItem(event, '${product.id}')"
+                  aria-pressed="${isSaved}"
+                  aria-label="${isSaved ? 'Remove ' + product.title + ' from saved' : 'Save ' + product.title}"
+                  class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center transition-colors border ${
+                    isSaved
+                      ? 'bg-vermilion text-white border-vermilion'
+                      : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5l-1.45-1.32C5.4 14.5 2 11.4 2 7.6 2 4.5 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.55 11.58L12 20.5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-4 sm:p-5 pb-2">
+                <div class="flex items-center justify-between text-[11px] font-medium text-muted">
+                  <span>${product.subCategory}</span>
+                  <span>${product.rating.toFixed(1)} (${product.reviews})</span>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-1 leading-snug">
+                  ${product.title}
+                </h3>
+                <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
+                  ${product.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 mt-2 border-t border-ink/8 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] text-muted block">From</span>
+                <span class="text-base sm:text-lg font-bold text-ink">Rs. ${product.basePrice.toLocaleString('en-IN')}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); quickAddProduct('${product.id}')"
+                  class="px-3 py-2 rounded-full bg-khadi hover:bg-sandstone text-ink border border-ink/12 text-xs font-semibold transition-colors"
+                >
+                  Add
+                </button>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openProductModal('${product.id}')"
+                  class="px-3.5 py-2 rounded-full bg-mayur hover:bg-mayur-dark text-khadi text-xs font-semibold transition-colors"
+                >
+                  ${isPoshak ? 'Choose Size' : 'Options'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Product Detail Dialog
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      state.modalSelection = {
+        productId: product.id,
+        selectedVariantIdx: 0,
+        selectedSizeIdx: product.sizes ? 1 : 0,
+        selectedAddons: [],
+        viewMode: 'artwork'
+      };
+
+      renderProductModalContent();
+      document.getElementById('productModalBackdrop').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModalBackdrop').classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function toggleModalViewMode(mode) {
+      state.modalSelection.viewMode = mode;
+      renderProductModalContent();
+    }
+
+    function selectModalVariant(idx) {
+      state.modalSelection.selectedVariantIdx = idx;
+      renderProductModalContent();
+    }
+
+    function selectModalSize(idx) {
+      state.modalSelection.selectedSizeIdx = idx;
+      renderProductModalContent();
+    }
+
+    function toggleModalAddon(addonId) {
+      const arr = state.modalSelection.selectedAddons;
+      const idx = arr.indexOf(addonId);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(addonId);
+      renderProductModalContent();
+    }
+
+    function computeModalPrice(product) {
+      let price = product.basePrice;
+      if (product.variants) {
+        price += product.variants[state.modalSelection.selectedVariantIdx].priceDelta;
+      }
+      if (product.sizes) {
+        price += product.sizes[state.modalSelection.selectedSizeIdx].priceDelta;
+      }
+      if (product.addons) {
+        product.addons.forEach(addon => {
+          if (state.modalSelection.selectedAddons.includes(addon.id)) {
+            price += addon.price;
+          }
+        });
+      }
+      return price;
+    }
+
+    function renderProductModalContent() {
+      const product = PRODUCTS.find(p => p.id === state.modalSelection.productId);
+      if (!product) return;
+
+      const isMandala = product.category === 'mandala';
+      const isZoomed = state.modalSelection.viewMode === 'zoom';
+      const isScale = state.modalSelection.viewMode === 'scale';
+      const totalPrice = computeModalPrice(product);
+      const isSaved = state.wishlist.includes(product.id);
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-ink/10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">${product.subCategory}</p>
+            <h3 id="productModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5">${product.title}</h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="toggleWishlistItem(event, '${product.id}'); renderProductModalContent();"
+              class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                isSaved
+                  ? 'bg-vermilion-soft text-vermilion border-vermilion/30'
+                  : 'bg-khadi text-ink border-ink/15 hover:border-mayur'
+              }"
+            >
+              ${isSaved ? 'Saved' : 'Save'}
+            </button>
+            <button
+              type="button"
+              onclick="closeProductModal()"
+              aria-label="Close product details"
+              class="w-9 h-9 rounded-full bg-khadi hover:bg-sandstone text-ink flex items-center justify-center text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-mayur"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 items-start">
+          <div>
+            <div class="aspect-square rounded-2xl overflow-hidden border border-ink/12 bg-sandstone">
+              ${
+                isScale
+                  ? renderScaleReferenceView(product)
+                  : renderProductArtworkSVG(product.artType, isZoomed)
+              }
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <button
+                type="button"
+                onclick="toggleModalViewMode('artwork')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  state.modalSelection.viewMode === 'artwork'
+                    ? 'bg-ink text-khadi'
+                    : 'bg-khadi text-ink border border-ink/12 hover:border-mayur'
+                }"
+              >
+                Full Plate
+              </button>
+              <button
+                type="button"
+                onclick="toggleModalViewMode('zoom')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  isZoomed
+                    ? 'bg-ink text-khadi'
+                    : 'bg-khadi text-ink border border-ink/12 hover:border-mayur'
+                }"
+              >
+                ${isMandala ? 'Detail Zoom' : 'Border Detail'}
+              </button>
+              <button
+                type="button"
+                onclick="toggleModalViewMode('scale')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  isScale
+                    ? 'bg-ink text-khadi'
+                    : 'bg-khadi text-ink border border-ink/12 hover:border-mayur'
+                }"
+              >
+                ${isMandala ? 'Wall Scale' : 'Ghera Sizing'}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between pb-3 border-b border-ink/10">
+              <div>
+                <span class="text-2xl font-bold text-ink">Rs. ${totalPrice.toLocaleString('en-IN')}</span>
+                <span class="text-xs text-muted ml-1.5">Taxes included</span>
+              </div>
+              <span class="text-xs font-medium text-muted">${product.rating.toFixed(1)} rating (${product.reviews})</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">${product.description}</p>
+
+            ${
+              product.variants
+                ? `
+              <div>
+                <span class="block text-xs font-semibold text-ink mb-2">Format &amp; Framing</span>
+                <div class="space-y-2">
+                  ${product.variants.map((v, idx) => {
+                    const active = state.modalSelection.selectedVariantIdx === idx;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectModalVariant(${idx})"
+                        class="w-full text-left p-3 rounded-xl border transition-colors flex items-center justify-between ${
+                          active
+                            ? 'bg-mayur text-khadi border-mayur'
+                            : 'bg-khadi text-ink border-ink/12 hover:border-mayur'
+                        }"
+                      >
+                        <div>
+                          <p class="text-xs font-semibold">${v.label}</p>
+                          <p class="text-[11px] ${active ? 'text-khadi/80' : 'text-muted'}">${v.note}</p>
+                        </div>
+                        <span class="text-xs font-semibold shrink-0 ml-2">
+                          ${v.priceDelta === 0 ? 'Base' : '+Rs. ' + v.priceDelta.toLocaleString('en-IN')}
+                        </span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>`
+                : ''
+            }
+
+            ${
+              product.sizes
+                ? `
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold text-ink">Thakurji Idol Size</span>
+                  <button type="button" onclick="closeProductModal(); openSizeGuideModal();" class="text-[11px] font-semibold text-mayur underline underline-offset-2">
+                    Full size chart
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  ${product.sizes.map((s, idx) => {
+                    const active = state.modalSelection.selectedSizeIdx === idx;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectModalSize(${idx})"
+                        class="py-2 px-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+                          active
+                            ? 'bg-mayur text-khadi border-mayur'
+                            : 'bg-khadi text-ink border-ink/12 hover:border-mayur'
+                        }"
+                      >
+                        ${s.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <p class="mt-2 p-2.5 rounded-xl bg-sandstone text-xs text-ink">
+                  <strong class="font-semibold">Fit note:</strong> ${product.sizes[state.modalSelection.selectedSizeIdx].diameter}
+                </p>
+              </div>`
+                : ''
+            }
+
+            ${
+              product.addons
+                ? `
+              <div>
+                <span class="block text-xs font-semibold text-ink mb-2">Optional Shringar Add-Ons</span>
+                <div class="space-y-2">
+                  ${product.addons.map(addon => {
+                    const checked = state.modalSelection.selectedAddons.includes(addon.id);
+                    return `
+                      <label class="flex items-center justify-between p-3 rounded-xl bg-khadi border ${checked ? 'border-mayur' : 'border-ink/12'} cursor-pointer">
+                        <div class="flex items-center gap-2.5">
+                          <input
+                            type="checkbox"
+                            ${checked ? 'checked' : ''}
+                            onchange="toggleModalAddon('${addon.id}')"
+                            class="w-4 h-4 accent-mayur rounded"
+                          />
+                          <span class="text-xs font-medium text-ink">${addon.label}</span>
+                        </div>
+                        <span class="text-xs font-semibold text-ink">+Rs. ${addon.price}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>`
+                : ''
+            }
+
+            <p class="text-[11px] text-muted bg-khadi p-3 rounded-xl border border-ink/8 leading-relaxed">
+              ${product.mediumNote}
+            </p>
+
+            <button
+              type="button"
+              onclick="addConfiguredItemToCart()"
+              class="w-full py-3.5 px-6 rounded-full bg-mayur hover:bg-mayur-dark text-khadi font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari"
+            >
+              Add to Bag — Rs. ${totalPrice.toLocaleString('en-IN')}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScaleReferenceView(product) {
+      if (product.category === 'mandala') {
+        return `
+          <div class="w-full h-full bg-sandstone flex flex-col items-center justify-between p-5">
+            <span class="text-[11px] font-semibold text-muted uppercase tracking-wider">Wall Proportion Reference</span>
+            <div class="w-36 h-36 rounded-xl overflow-hidden border-4 border-ink/80 shadow-atelier my-auto">
+              ${renderProductArtworkSVG(product.artType, false)}
+            </div>
+            <div class="w-full pt-2 border-t border-ink/15 flex items-center justify-between text-[11px] text-muted">
+              <span>Standard eye-level hang: 57"–60"</span>
+              <span>12" / 18" / 24"</span>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="w-full h-full bg-surface p-5 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-mayur">Ghera Reference</p>
+            <h4 class="font-serif text-xl font-bold text-ink mt-0.5">Measuring Thakurji Dress</h4>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
+              <span class="font-medium">Size 0 – 1</span>
+              <span class="font-semibold text-ink">3" – 4.5" diameter</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
+              <span class="font-medium">Size 2 – 3</span>
+              <span class="font-semibold text-ink">6" – 7" diameter</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
+              <span class="font-medium">Size 4 – 5</span>
+              <span class="font-semibold text-ink">8.5" – 10" diameter</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-khadi border border-ink/8">
+              <span class="font-medium">Size 6+</span>
+              <span class="font-semibold text-ink">12"+ diameter</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-muted">Measure straight across the widest part of the dress or skirt.</p>
+        </div>`;
+    }
+
+    // Cart Operations
+    function quickAddProduct(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const defaultOption = product.variants
+        ? product.variants[0].label
+        : product.sizes
+        ? product.sizes[1].label
+        : 'Standard';
+
+      addToCart({
+        uid: `${product.id}-base`,
+        productId: product.id,
+        title: product.title,
+        artType: product.artType,
+        optionSummary: defaultOption,
+        unitPrice: product.basePrice,
+        qty: 1
+      });
+    }
+
+    function addConfiguredItemToCart() {
+      const product = PRODUCTS.find(p => p.id === state.modalSelection.productId);
+      if (!product) return;
+
+      const parts = [];
+      if (product.variants) {
+        parts.push(product.variants[state.modalSelection.selectedVariantIdx].label);
+      }
+      if (product.sizes) {
+        parts.push(product.sizes[state.modalSelection.selectedSizeIdx].label);
+      }
+      if (product.addons && state.modalSelection.selectedAddons.length > 0) {
+        product.addons.forEach(a => {
+          if (state.modalSelection.selectedAddons.includes(a.id)) {
+            parts.push(a.label.split(' ')[0]);
+          }
+        });
+      }
+
+      const optionSummary = parts.join(' · ');
+      const unitPrice = computeModalPrice(product);
+      const uid = `${product.id}-${optionSummary}`;
+
+      addToCart({
+        uid,
+        productId: product.id,
+        title: product.title,
+        artType: product.artType,
+        optionSummary,
+        unitPrice,
+        qty: 1
+      });
+
+      closeProductModal();
+    }
+
+    function addToCart(item) {
+      const existing = state.cart.find(c => c.uid === item.uid);
+      if (existing) existing.qty += 1;
+      else state.cart.push(item);
+      persistState();
+      updateCartUI();
+      showToast(`Added ${item.title}`);
+    }
+
+    function changeCartQty(uid, delta) {
+      const idx = state.cart.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      persistState();
+      updateCartUI();
+    }
+
+    function removeCartItem(uid) {
+      state.cart = state.cart.filter(c => c.uid !== uid);
+      persistState();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = state.cart.reduce((acc, item) => acc + item.unitPrice * item.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 99;
+      const total = subtotal + shipping;
+
+      document.getElementById('headerCartBadge').textContent = String(count);
+      document.getElementById('bottomCartBadge').textContent = String(count);
+      document.getElementById('drawerCartCount').textContent = String(count);
+
+      const progText = document.getElementById('shippingProgressText');
+      const progBar = document.getElementById('shippingProgressBar');
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        progText.innerHTML = 'Eligible for <strong class="text-mayur">free insured shipping</strong> across India.';
+        progBar.style.width = '100%';
+      } else {
+        const diff = FREE_SHIPPING_THRESHOLD - subtotal;
+        const pct = Math.max(8, Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100)));
+        progText.innerHTML = `Add <strong>Rs. ${diff.toLocaleString('en-IN')}</strong> more for free insured shipping.`;
+        progBar.style.width = `${pct}%`;
+      }
+
+      const itemsBox = document.getElementById('cartStepItems');
+      const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+
+      if (state.cart.length === 0) {
+        itemsBox.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <h4 class="font-serif text-2xl font-bold text-ink">Your bag is empty</h4>
+            <p class="text-xs text-muted mt-1.5">Browse hand-dotted mandalas or Krishna poshaks to add pieces.</p>
+            <button type="button" onclick="closeCartDrawer()" class="mt-4 px-5 py-2.5 rounded-full bg-mayur text-khadi text-xs font-semibold hover:bg-mayur-dark">
+              Explore Collection
+            </button>
+          </div>`;
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        checkoutBtn.disabled = false;
+        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+        itemsBox.innerHTML = state.cart.map(item => `
+          <div class="p-3.5 rounded-xl bg-khadi border border-ink/10 flex gap-3 items-center">
+            <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-ink/10">
+              ${renderProductArtworkSVG(item.artType, false)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-base font-bold text-ink truncate">${item.title}</h4>
+              <p class="text-[11px] text-muted truncate">${item.optionSummary}</p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-sm font-bold text-ink">Rs. ${(item.unitPrice * item.qty).toLocaleString('en-IN')}</span>
+                <div class="flex items-center gap-2 bg-surface rounded-full px-2 py-0.5 border border-ink/12">
+                  <button type="button" onclick="changeCartQty('${item.uid.replace(/'/g, "\\'")}', -1)" aria-label="Decrease quantity" class="w-5 h-5 text-xs font-bold text-ink">-</button>
+                  <span class="text-xs font-semibold text-ink min-w-[14px] text-center">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty('${item.uid.replace(/'/g, "\\'")}', 1)" aria-label="Increase quantity" class="w-5 h-5 text-xs font-bold text-ink">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="removeCartItem('${item.uid.replace(/'/g, "\\'")}')" aria-label="Remove ${item.title}" class="text-muted hover:text-vermilion text-xs p-1.5">
+              ✕
+            </button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('cartSubtotal').textContent = `Rs. ${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('cartShipping').textContent = shipping === 0 ? 'FREE' : `Rs. ${shipping}`;
+      document.getElementById('cartTotal').textContent = `Rs. ${total.toLocaleString('en-IN')}`;
+      document.getElementById('placeOrderBtn').textContent = `Place Order — Rs. ${total.toLocaleString('en-IN')}`;
+    }
+
+    function openCartDrawer() {
+      switchCartStep('items');
+      updateCartUI();
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function switchCartStep(step) {
+      document.getElementById('cartStepItems').classList.toggle('hidden', step !== 'items');
+      document.getElementById('cartStepCheckout').classList.toggle('hidden', step !== 'checkout');
+      document.getElementById('cartStepSuccess').classList.toggle('hidden', step !== 'success');
+      document.getElementById('cartFooter').classList.toggle('hidden', step === 'success');
+      document.getElementById('checkoutFormError').classList.add('hidden');
+    }
+
+    function showFormError(elId, msg) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function completeOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('chkName').value.trim();
+      const phoneDigits = document.getElementById('chkPhone').value.replace(/\D/g, '');
+      const pin = document.getElementById('chkPin').value.trim();
+      const addr = document.getElementById('chkAddress').value.trim();
+      const city = document.getElementById('chkCity').value.trim();
+      const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+
+      if (name.length < 2) {
+        return showFormError('checkoutFormError', 'Please enter your full name.');
+      }
+      if (phoneDigits.length < 10) {
+        return showFormError('checkoutFormError', 'Please enter a valid 10-digit mobile number.');
+      }
+      if (!/^\d{6}$/.test(pin)) {
+        return showFormError('checkoutFormError', 'Please enter a valid 6-digit Indian PIN code.');
+      }
+      if (addr.length < 5 || city.length < 2) {
+        return showFormError('checkoutFormError', 'Please complete your street address and city/state.');
+      }
+
+      document.getElementById('checkoutFormError').classList.add('hidden');
+      const refId = `#KV-${Math.floor(10000 + Math.random() * 90000)}`;
+      document.getElementById('orderRefId').textContent = refId;
+      document.getElementById('orderSummaryText').textContent =
+        `${name} · ${city} (${pin}) via ${payMethod}. Your order details have been recorded locally for this storefront prototype.`;
+
+      state.cart = [];
+      persistState();
+      updateCartUI();
+      switchCartStep('success');
+    }
+
+    function finishAndCloseCart() {
+      closeCartDrawer();
+      switchCartStep('items');
+    }
+
+    // Bespoke Commission Drawer
+    function openCustomDrawer() {
+      document.getElementById('customDrawerBackdrop').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeCustomDrawer() {
+      document.getElementById('customDrawerBackdrop').classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function toggleCustomFields(val) {
+      const isMandala = val === 'Custom Mandala Art';
+      document.getElementById('customMandalaFields').classList.toggle('hidden', !isMandala);
+      document.getElementById('customPoshakFields').classList.toggle('hidden', isMandala);
+    }
+
+    function submitCustomOrder(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="customType"]:checked').value;
+      const name = document.getElementById('customCustomerName').value.trim();
+      const phoneDigits = document.getElementById('customCustomerPhone').value.replace(/\D/g, '');
+
+      if (name.length < 2) {
+        return showFormError('customFormError', 'Please enter your name so our studio can address you.');
+      }
+      if (phoneDigits.length < 10) {
+        return showFormError('customFormError', 'Please enter a valid 10-digit phone or WhatsApp number.');
+      }
+
+      document.getElementById('customFormError').classList.add('hidden');
+      document.getElementById('customOrderForm').classList.add('hidden');
+      document.getElementById('customOrderSuccess').classList.remove('hidden');
+      document.getElementById('customSuccessDetails').textContent =
+        `Thank you, ${name}. Your ${type} inquiry for +91 ${phoneDigits.slice(-10)} is ready for studio review.`;
+    }
+
+    function resetCustomForm() {
+      document.getElementById('customFormError').classList.add('hidden');
+      document.getElementById('customOrderForm').reset();
+      toggleCustomFields('Custom Mandala Art');
+      document.getElementById('customOrderForm').classList.remove('hidden');
+      document.getElementById('customOrderSuccess').classList.add('hidden');
+    }
+
+    // Sizing & Care Reference Dialog
+    function openSizeGuideModal() {
+      document.getElementById('infoModalEyebrow').textContent = 'Thakurji Sizing';
+      document.getElementById('infoModalTitle').textContent = 'Poshak Size & Ghera Chart';
+      document.getElementById('infoModalBody').innerHTML = `
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Poshak sizes correspond to the diameter (ghera) of the circular dress base. If your idol sits between two sizes, choose the larger size for comfortable layering.
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-ink/12">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-sandstone text-ink">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Size</th>
+                <th class="py-2.5 px-3 font-semibold">Ghera Diameter</th>
+                <th class="py-2.5 px-3 font-semibold">Typical Idol Fit</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink/10 bg-surface">
+              <tr><td class="py-2 px-3 font-semibold">Size 0</td><td class="py-2 px-3">3.0"</td><td class="py-2 px-3 text-muted">~1.5" miniature</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Size 2</td><td class="py-2 px-3">6.0"</td><td class="py-2 px-3 text-muted">Small Laddu Gopal</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Size 3</td><td class="py-2 px-3">7.0"</td><td class="py-2 px-3 text-muted">Medium home idol</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Size 4</td><td class="py-2 px-3">8.5"</td><td class="py-2 px-3 text-muted">Medium-large idol</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Size 5</td><td class="py-2 px-3">10.0"</td><td class="py-2 px-3 text-muted">Large singhasan idol</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Size 6</td><td class="py-2 px-3">12.0"</td><td class="py-2 px-3 text-muted">Grand temple-scale idol</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('infoModalBackdrop').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function openCareModal(topic) {
+      const content = {
+        shipping: {
+          eyebrow: 'Dispatch & Packaging',
+          title: 'Insured Pan-India Shipping',
+          body: '<p class="text-xs sm:text-sm text-muted leading-relaxed">Mandalas are corner-protected and cushioned against impact; poshaks ship folded in breathable cotton pouches. Orders of Rs. 1,499 or more qualify for free shipping; smaller orders carry a flat Rs. 99 shipping fee.</p>'
+        },
+        care: {
+          eyebrow: 'Material Care',
+          title: 'Caring for Mandalas & Zardozi Poshaks',
+          body: '<p class="text-xs sm:text-sm text-muted leading-relaxed">Dust dot mandalas lightly with a soft dry brush or microfiber cloth and keep away from direct moisture. For poshaks, avoid machine washing zardozi or gota-patti borders; spot-clean gently or air out in shade after wear.</p>'
+        },
+        exchange: {
+          eyebrow: 'Fit Assistance',
+          title: 'Size Exchange & Studio Support',
+          body: '<p class="text-xs sm:text-sm text-muted leading-relaxed">If a poshak ghera size needs adjustment on an unworn item, reach out within 7 days of delivery with your order reference ID (#KV-XXXXX) and measurements.</p>'
+        }
+      }[topic] || {
+        eyebrow: 'Atelier Notes',
+        title: 'Studio Information',
+        body: '<p class="text-xs sm:text-sm text-muted">Handcrafted pieces in small batches.</p>'
+      };
+
+      document.getElementById('infoModalEyebrow').textContent = content.eyebrow;
+      document.getElementById('infoModalTitle').textContent = content.title;
+      document.getElementById('infoModalBody').innerHTML = content.body;
+      document.getElementById('infoModalBackdrop').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModalBackdrop').classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sortSelect').value = state.sortBy || 'featured';
+      renderSubFilters();
+      renderProducts();
+      updateWishlistBadge();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

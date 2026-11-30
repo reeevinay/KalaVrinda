@@ -1,0 +1,8 @@
+node_modules
+.next
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env.local
+.env
+.git

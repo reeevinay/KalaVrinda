@@ -1,0 +1,287 @@
+'use client';
+
+import React, { useState, useMemo } from 'react';
+import { Product } from '@/db/types';
+import { ArtworkRenderer } from './ArtworkRenderer';
+
+interface CatalogGridProps {
+  products: Product[];
+  activeCategory: string;
+  searchQuery: string;
+  isWishlistActive: boolean;
+  wishlist: string[];
+  onToggleWishlist: (productId: string) => void;
+  onOpenProduct: (productId: string) => void;
+  onQuickAdd: (product: Product) => void;
+  onOpenCustomDrawer: () => void;
+  onOpenSizeGuide: () => void;
+  onResetFilters: () => void;
+}
+
+const SUB_FILTERS_MAP: Record<string, string[]> = {
+  all: ['All', 'Dot & Zari', 'Sacred Geometry', 'Lotus & Ink', 'Zardozi Silk', 'Brocade & Gota', 'Winter Velvet', 'Altar Sets'],
+  mandala: ['All', 'Dot & Zari', 'Sacred Geometry', 'Lotus & Ink'],
+  poshak: ['All', 'Zardozi Silk', 'Brocade & Gota', 'Winter Velvet'],
+  combo: ['All', 'Altar Sets'],
+};
+
+export function CatalogGrid({
+  products,
+  activeCategory,
+  searchQuery,
+  isWishlistActive,
+  wishlist,
+  onToggleWishlist,
+  onOpenProduct,
+  onQuickAdd,
+  onOpenCustomDrawer,
+  onOpenSizeGuide,
+  onResetFilters,
+}: CatalogGridProps) {
+  const [activeSubFilter, setActiveSubFilter] = useState('All');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high'>('featured');
+
+  // Filter & sort
+  const filteredProducts = useMemo(() => {
+    let list = products.filter((p) => {
+      const matchCat = activeCategory === 'all' || p.category === activeCategory;
+      const matchSub = activeSubFilter === 'All' || p.sub_category === activeSubFilter;
+      const matchWish = !isWishlistActive || wishlist.includes(p.id);
+      const matchSearch =
+        !searchQuery ||
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.sub_category.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchCat && matchSub && matchWish && matchSearch;
+    });
+
+    if (sortBy === 'price-low') {
+      list = [...list].sort((a, b) => a.base_price_inr - b.base_price_inr);
+    } else if (sortBy === 'price-high') {
+      list = [...list].sort((a, b) => b.base_price_inr - a.base_price_inr);
+    }
+
+    return list;
+  }, [products, activeCategory, activeSubFilter, isWishlistActive, wishlist, searchQuery, sortBy]);
+
+  const headingMap: Record<string, [string, string]> = {
+    all: ['Atelier Collection', 'All Sacred Creations'],
+    mandala: ['Sacred Geometry', 'Hand-Dotted Mandala Art'],
+    poshak: ['Vrindavan Shringar', 'Krishna & Laddu Gopal Poshak'],
+    combo: ['Coordinated Sets', 'Altar Backdrop & Poshak Sets'],
+  };
+  const [eyebrow, title] = headingMap[activeCategory] || headingMap.all;
+
+  const subFilters = SUB_FILTERS_MAP[activeCategory] || ['All'];
+
+  return (
+    <main id="catalogSection" className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+      {/* Section Heading & Sorting */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion">
+            {isWishlistActive ? 'Saved Favourites' : eyebrow}
+          </p>
+          <div className="flex items-baseline gap-3 mt-1">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-ink">
+              {isWishlistActive ? 'Saved Creations' : title}
+            </h2>
+            <span className="text-xs font-medium text-muted">
+              {filteredProducts.length} {filteredProducts.length === 1 ? 'creation' : 'creations'}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <label htmlFor="sortSelect" className="text-xs font-medium text-muted">
+            Sort by
+          </label>
+          <select
+            id="sortSelect"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as any)}
+            className="bg-surface border border-ink/15 rounded-full px-3.5 py-2 text-xs font-semibold text-ink focus:outline-none focus:border-mayur"
+          >
+            <option value="featured">Curated Order</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      {/* Sub-Filter Pills */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-4" role="group" aria-label="Sub-collections">
+        {subFilters.map((sub) => {
+          const active = activeSubFilter === sub;
+          return (
+            <button
+              key={sub}
+              type="button"
+              onClick={() => setActiveSubFilter(sub)}
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors ${
+                active
+                  ? 'bg-ink text-khadi font-semibold'
+                  : 'bg-surface text-muted hover:text-ink border border-ink/10'
+              }`}
+            >
+              {sub}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Products Grid or Empty State */}
+      {filteredProducts.length === 0 ? (
+        <div className="my-8 text-center py-14 px-5 bg-surface rounded-2xl border border-ink/10 shadow-atelier">
+          <h3 className="font-serif text-2xl font-bold text-ink">No matching pieces found</h3>
+          <p className="text-sm text-muted mt-1.5 max-w-md mx-auto">
+            {isWishlistActive
+              ? 'No saved creations match this active filter. Reset filters to view all works.'
+              : 'Try a different search keyword or reset category filters.'}
+          </p>
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="mt-5 px-5 py-2.5 rounded-full bg-mayur text-khadi text-xs font-semibold hover:bg-mayur-dark transition-colors"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {filteredProducts.map((product) => {
+            const isPoshak = product.category === 'poshak' || (product.variants && product.variants.some((v) => v.label.includes('Size')));
+            const isSaved = wishlist.includes(product.id);
+
+            return (
+              <article
+                key={product.id}
+                onClick={() => onOpenProduct(product.id)}
+                className="atelier-card cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-square bg-sandstone p-3.5">
+                    <div className="w-full h-full rounded-xl overflow-hidden border border-ink/8">
+                      <ArtworkRenderer artType={product.artwork_key} />
+                    </div>
+
+                    <span className="absolute top-5 left-5 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10">
+                      {product.sub_category}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleWishlist(product.id);
+                      }}
+                      aria-pressed={isSaved}
+                      aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
+                      className={`absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center transition-colors border ${
+                        isSaved
+                          ? 'bg-vermilion text-white border-vermilion'
+                          : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
+                      }`}
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill={isSaved ? 'currentColor' : 'none'}
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 20.5l-1.45-1.32C5.4 14.5 2 11.4 2 7.6 2 4.5 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.55 11.58L12 20.5z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div className="p-4 sm:p-5 pb-2">
+                    <div className="flex items-center justify-between text-[11px] font-medium text-muted">
+                      <span>{product.sub_category}</span>
+                      <span>Handmade Atelier</span>
+                    </div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink mt-1 leading-snug">
+                      {product.title}
+                    </h3>
+                    <p className="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
+                      {product.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 mt-2 border-t border-ink/8 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] text-muted block">From</span>
+                    <span className="text-base sm:text-lg font-bold text-ink">
+                      ₹{product.base_price_inr.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onQuickAdd(product);
+                      }}
+                      className="px-3 py-2 rounded-full bg-khadi hover:bg-sandstone text-ink border border-ink/12 text-xs font-semibold transition-colors"
+                    >
+                      Add
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenProduct(product.id);
+                      }}
+                      className="px-3.5 py-2 rounded-full bg-mayur hover:bg-mayur-dark text-khadi text-xs font-semibold transition-colors"
+                    >
+                      {isPoshak ? 'Choose Size' : 'Options'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Bespoke Commission Strip */}
+      <section aria-labelledby="bespokeHeading" className="mt-14 rounded-2xl bg-surface border border-ink/10 p-6 sm:p-8 shadow-atelier">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">
+              Made-to-Order Studio
+            </p>
+            <h3 id="bespokeHeading" className="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">
+              Commission a Custom Mandala or Festival Poshak
+            </h3>
+            <p className="text-sm text-muted mt-2 leading-relaxed">
+              Specify wall dimensions, pigment tones, or exact Laddu Gopal and Radha-Krishna measurements. Our studio shares layout sketches or fabric swatches on WhatsApp before beginning work.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenCustomDrawer}
+              className="px-6 py-3 rounded-full bg-mayur text-khadi font-semibold text-xs sm:text-sm hover:bg-mayur-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zari shadow-sm"
+            >
+              Start Commission Request
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSizeGuide}
+              className="px-5 py-3 rounded-full bg-khadi text-ink border border-ink/15 font-semibold text-xs sm:text-sm hover:border-mayur transition-colors"
+            >
+              View Size Chart
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
