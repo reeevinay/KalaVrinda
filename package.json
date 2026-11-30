@@ -2,6 +2,9 @@
   "name": "kalavrinda-storefront",
   "version": "1.0.0",
   "description": "KalaVrinda — Sacred Mandala Art & Krishna Poshak Production Full-Stack Application",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
