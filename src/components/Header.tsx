@@ -36,20 +36,6 @@ export function Header({
 
   return (
     <>
-      {/* Top Dispatch & Atelier Strip */}
-      <div className="bg-mayur text-khadi text-[11px] sm:text-xs py-2 px-3 sm:px-6 text-center tracking-wide border-b border-zari/30">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-          <span className="uppercase tracking-[0.16em] text-zari-light font-semibold">
-            Vrindavan &amp; Jaipur Atelier
-          </span>
-          <span className="text-khadi/50" aria-hidden="true">|</span>
-          <span>
-            Insured pan-India shipping on orders above{' '}
-            <strong className="font-semibold text-zari-light">₹1,499</strong>
-          </span>
-        </div>
-      </div>
-
       {/* Sticky Navigation Header */}
       <header className="sticky top-0 z-40 glass-bar border-b border-ink/10 transition-shadow duration-200">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
