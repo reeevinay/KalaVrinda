@@ -14,12 +14,21 @@ import {
 import crypto from 'crypto';
 
 function getDriver(): 'sqlite' | 'postgres' {
-  const driver = (process.env.DB_DRIVER || 'sqlite').toLowerCase();
-  return driver === 'postgres' ? 'postgres' : 'sqlite';
+  const raw = (process.env.DB_DRIVER || '').trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+  if (raw === 'postgres' || raw === 'postgresql') return 'postgres';
+  if (raw === 'sqlite') return 'sqlite';
+
+  const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
+  if (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://')) {
+    return 'postgres';
+  }
+  return 'sqlite';
 }
 
 export class KalaVrindaRepository {
-  private driver = getDriver();
+  private get driver(): 'sqlite' | 'postgres' {
+    return getDriver();
+  }
 
   /**
    * Health check for DB connectivity
