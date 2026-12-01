@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { InfoModalTopic } from './InfoModal';
 
 interface FooterProps {
@@ -101,6 +102,16 @@ export function Footer({ onSelectCategory, onOpenCustomDrawer, onOpenInfoModal }
                 >
                   Size Exchange &amp; Support
                 </button>
+              </li>
+              <li>
+                <Link href="/track" className="hover:text-mayur transition-colors">
+                  Track Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-mayur transition-colors">
+                  Studio Admin
+                </Link>
               </li>
             </ul>
           </div>

@@ -167,6 +167,8 @@ export function CatalogGrid({
                       <div className="w-full h-full rounded-xl overflow-hidden border border-ink/10">
                         <ArtworkRenderer
                           artType={product.artwork_key}
+                          imageUrl={product.image_url}
+                          alt={product.title}
                           className="group-hover:scale-[1.04]"
                         />
                       </div>

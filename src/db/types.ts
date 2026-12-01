@@ -30,6 +30,7 @@ export interface Product {
   description: string;
   craft_notes: string;
   artwork_key: string;
+  image_url?: string | null;
   is_active: number | boolean;
   created_at: string;
   variants?: ProductVariant[];

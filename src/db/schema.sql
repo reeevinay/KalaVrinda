@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS products (
   description TEXT NOT NULL,
   craft_notes TEXT NOT NULL,
   artwork_key VARCHAR(64) NOT NULL,
+  image_url TEXT,
   is_active INTEGER NOT NULL DEFAULT 1,
   created_at VARCHAR(64) NOT NULL
 );

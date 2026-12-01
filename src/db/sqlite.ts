@@ -38,6 +38,12 @@ function initSqliteSchema(db: Database.Database) {
     db.exec(schemaSql);
   }
 
+  // Ensure image_url column exists on pre-existing databases
+  const cols = db.prepare("PRAGMA table_info(products)").all() as { name: string }[];
+  if (!cols.some((c) => c.name === 'image_url')) {
+    db.exec('ALTER TABLE products ADD COLUMN image_url TEXT;');
+  }
+
   const countRow = db.prepare('SELECT COUNT(*) as count FROM products').get() as { count: number };
   if (countRow && countRow.count === 0) {
     const insertProduct = db.prepare(`

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Product, ProductVariant, ShringarAddon } from '@/db/types';
-import { ArtworkRenderer } from './ArtworkRenderer';
+import { ArtworkRenderer, parseImageUrls } from './ArtworkRenderer';
 import { TiltPlate } from './TiltPlate';
 
 interface ProductDetailModalProps {
@@ -37,16 +37,21 @@ export function ProductDetailModal({
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'artwork' | 'zoom' | 'scale'>('artwork');
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
 
   useEffect(() => {
     if (product) {
       setSelectedVariantIdx(0);
       setSelectedAddons([]);
       setViewMode('artwork');
+      setActivePhotoIdx(0);
     }
   }, [product]);
 
   if (!isOpen || !product) return null;
+
+  const galleryUrls = parseImageUrls(product.image_url);
+  const currentImageUrl = galleryUrls[activePhotoIdx] || galleryUrls[0] || null;
 
   const isMandala = product.category === 'mandala';
   const variants = product.variants || [];
@@ -217,16 +222,46 @@ export function ProductDetailModal({
                       transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                     }}
                   >
-                    <ArtworkRenderer artType={product.artwork_key} />
+                    <ArtworkRenderer
+                      artType={product.artwork_key}
+                      imageUrl={currentImageUrl}
+                      alt={product.title}
+                    />
                   </div>
                 ) : (
                   <TiltPlate maxTilt={15} perspective={850} glare scaleOnHover={1.03} className="w-full h-full rounded-xl">
                     <div className="w-full h-full rounded-xl overflow-hidden border border-ink/15 shadow-lifted">
-                      <ArtworkRenderer artType={product.artwork_key} />
+                      <ArtworkRenderer
+                        artType={product.artwork_key}
+                        imageUrl={currentImageUrl}
+                        alt={product.title}
+                      />
                     </div>
                   </TiltPlate>
                 )}
               </div>
+
+              {/* Multi-photo gallery thumbnails if product has multiple photos */}
+              {galleryUrls.length > 1 && (
+                <div className="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar">
+                  {galleryUrls.map((url, idx) => (
+                    <button
+                      key={url + idx}
+                      type="button"
+                      onClick={() => {
+                        setActivePhotoIdx(idx);
+                        setViewMode('artwork');
+                      }}
+                      className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                        activePhotoIdx === idx ? 'border-mayur scale-105' : 'border-ink/10 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={`${product.title} view ${idx + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* View mode toggle pills */}
               <div className="flex flex-wrap items-center gap-2 mt-3">

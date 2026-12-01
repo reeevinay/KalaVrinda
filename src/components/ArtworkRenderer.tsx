@@ -1,14 +1,57 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 
 interface ArtworkRendererProps {
   artType: string;
+  imageUrl?: string | null;
+  alt?: string;
   isZoomed?: boolean;
   className?: string;
 }
 
-export function ArtworkRenderer({ artType, isZoomed = false, className = '' }: ArtworkRendererProps) {
+export function parseImageUrls(imageUrl?: string | null): string[] {
+  if (!imageUrl) return [];
+  const trimmed = imageUrl.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((u): u is string => typeof u === 'string' && u.trim().length > 0);
+      }
+    } catch {
+      return [];
+    }
+  }
+  return [trimmed];
+}
+
+export function ArtworkRenderer({
+  artType,
+  imageUrl,
+  alt = 'KalaVrinda sacred creation',
+  isZoomed = false,
+  className = '',
+}: ArtworkRendererProps) {
+  const [imgError, setImgError] = useState(false);
   const scaleClass = isZoomed ? 'scale-125' : 'scale-100';
   const svgClass = `w-full h-full transition-transform duration-500 ${scaleClass} ${className}`;
+
+  const urls = parseImageUrls(imageUrl);
+  const activeUrl = !imgError && urls.length > 0 ? urls[0] : null;
+
+  if (activeUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={activeUrl}
+        alt={alt}
+        onError={() => setImgError(true)}
+        className={`w-full h-full object-cover transition-transform duration-500 ${scaleClass} ${className}`}
+      />
+    );
+  }
 
   switch (artType) {
     case 'mandala-peacock':

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ProductCategory } from '@/db/types';
 
 interface HeaderProps {
@@ -127,6 +128,12 @@ export function Header({
               >
                 Ghera Guide
               </button>
+              <Link
+                href="/track"
+                className="py-1 transition-colors hover:text-mayur"
+              >
+                Track Order
+              </Link>
             </nav>
 
             {/* Right Utility Actions */}

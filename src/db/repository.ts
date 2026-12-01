@@ -654,6 +654,292 @@ export class KalaVrindaRepository {
 
     return record;
   }
+
+  /**
+   * Customer order tracking lookup by Order Number (e.g. KV-12345) or AWB code, optionally verified by phone
+   */
+  async getOrderByNumberOrAwb(query: string, phone?: string): Promise<Order | null> {
+    const cleaned = query.trim().replace(/^#/, '');
+    if (!cleaned) return null;
+
+    let order: Order | null = null;
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      order =
+        (db
+          .prepare('SELECT * FROM orders WHERE UPPER(order_number) = UPPER(?) OR UPPER(awb_code) = UPPER(?) OR id = ? LIMIT 1')
+          .get(cleaned, cleaned, cleaned) as Order) || null;
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query(
+        'SELECT * FROM orders WHERE UPPER(order_number) = UPPER($1) OR UPPER(awb_code) = UPPER($1) OR id = $1 LIMIT 1',
+        [cleaned]
+      );
+      order = res.rows[0] || null;
+    }
+
+    if (!order) return null;
+
+    if (phone) {
+      const inputDigits = phone.replace(/\D/g, '').slice(-10);
+      const orderDigits = (order.customer_phone || '').replace(/\D/g, '').slice(-10);
+      if (inputDigits && orderDigits && inputDigits !== orderDigits) {
+        return null;
+      }
+    }
+
+    return this.getOrderById(order.id);
+  }
+
+  /**
+   * Update shipment by internal ID, order_number, AWB code, or shiprocket_order_id (used by Shiprocket webhook)
+   */
+  async updateOrderShipmentByAny(
+    identifier: string,
+    shipment: {
+      shiprocket_order_id?: string;
+      shiprocket_shipment_id?: string;
+      awb_code?: string;
+      order_status?: OrderStatus;
+    }
+  ): Promise<Order | null> {
+    const cleaned = identifier.trim().replace(/^#/, '');
+    let order: Order | null = null;
+
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      order =
+        (db
+          .prepare(
+            'SELECT * FROM orders WHERE id = ? OR UPPER(order_number) = UPPER(?) OR UPPER(awb_code) = UPPER(?) OR shiprocket_order_id = ? LIMIT 1'
+          )
+          .get(cleaned, cleaned, cleaned, cleaned) as Order) || null;
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query(
+        'SELECT * FROM orders WHERE id = $1 OR UPPER(order_number) = UPPER($1) OR UPPER(awb_code) = UPPER($1) OR shiprocket_order_id = $1 LIMIT 1',
+        [cleaned]
+      );
+      order = res.rows[0] || null;
+    }
+
+    if (!order) return null;
+    return this.updateOrderShipment(order.id, shipment);
+  }
+
+  /**
+   * Admin: List recent orders with items
+   */
+  async getAllOrders(limit = 50): Promise<Order[]> {
+    let orders: Order[] = [];
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      orders = db.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT ?').all(limit) as Order[];
+      const itemStmt = db.prepare('SELECT * FROM order_items WHERE order_id = ?');
+      return orders.map((o) => ({
+        ...o,
+        items: itemStmt.all(o.id) as OrderItem[],
+      }));
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query('SELECT * FROM orders ORDER BY created_at DESC LIMIT $1', [limit]);
+      orders = res.rows;
+      const itemRes = await pool.query('SELECT * FROM order_items');
+      const allItems = itemRes.rows as OrderItem[];
+      return orders.map((o) => ({
+        ...o,
+        items: allItems.filter((it) => it.order_id === o.id),
+      }));
+    }
+  }
+
+  /**
+   * Admin: List all bespoke commission requests
+   */
+  async getAllCommissions(limit = 50): Promise<CommissionRequest[]> {
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      return db
+        .prepare('SELECT * FROM commission_requests ORDER BY created_at DESC LIMIT ?')
+        .all(limit) as CommissionRequest[];
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query('SELECT * FROM commission_requests ORDER BY created_at DESC LIMIT $1', [limit]);
+      return res.rows;
+    }
+  }
+
+  async updateCommissionStatus(id: string, status: CommissionRequest['status']): Promise<boolean> {
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      const res = db.prepare('UPDATE commission_requests SET status = ? WHERE id = ?').run(status, id);
+      return res.changes > 0;
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query('UPDATE commission_requests SET status = $1 WHERE id = $2', [status, id]);
+      return (res.rowCount ?? 0) > 0;
+    }
+  }
+
+  async updateProduct(
+    id: string,
+    fields: {
+      title?: string;
+      base_price_inr?: number;
+      stock_qty?: number;
+      image_url?: string | null;
+      description?: string;
+      craft_notes?: string;
+      is_active?: number;
+    }
+  ): Promise<Product | null> {
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      const sets: string[] = [];
+      const vals: any[] = [];
+      if (fields.title !== undefined) { sets.push('title = ?'); vals.push(fields.title); }
+      if (fields.base_price_inr !== undefined) { sets.push('base_price_inr = ?'); vals.push(fields.base_price_inr); }
+      if (fields.stock_qty !== undefined) { sets.push('stock_qty = ?'); vals.push(fields.stock_qty); }
+      if (fields.image_url !== undefined) { sets.push('image_url = ?'); vals.push(fields.image_url); }
+      if (fields.description !== undefined) { sets.push('description = ?'); vals.push(fields.description); }
+      if (fields.craft_notes !== undefined) { sets.push('craft_notes = ?'); vals.push(fields.craft_notes); }
+      if (fields.is_active !== undefined) { sets.push('is_active = ?'); vals.push(fields.is_active); }
+      if (sets.length > 0) {
+        vals.push(id);
+        db.prepare(`UPDATE products SET ${sets.join(', ')} WHERE id = ?`).run(...vals);
+      }
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const sets: string[] = [];
+      const vals: any[] = [];
+      let idx = 1;
+      if (fields.title !== undefined) { sets.push(`title = $${idx++}`); vals.push(fields.title); }
+      if (fields.base_price_inr !== undefined) { sets.push(`base_price_inr = $${idx++}`); vals.push(fields.base_price_inr); }
+      if (fields.stock_qty !== undefined) { sets.push(`stock_qty = $${idx++}`); vals.push(fields.stock_qty); }
+      if (fields.image_url !== undefined) { sets.push(`image_url = $${idx++}`); vals.push(fields.image_url); }
+      if (fields.description !== undefined) { sets.push(`description = $${idx++}`); vals.push(fields.description); }
+      if (fields.craft_notes !== undefined) { sets.push(`craft_notes = $${idx++}`); vals.push(fields.craft_notes); }
+      if (fields.is_active !== undefined) { sets.push(`is_active = $${idx++}`); vals.push(fields.is_active); }
+      if (sets.length > 0) {
+        vals.push(id);
+        await pool.query(`UPDATE products SET ${sets.join(', ')} WHERE id = $${idx}`, vals);
+      }
+    }
+    return this.getProductById(id);
+  }
+
+  async createProduct(input: {
+    id?: string;
+    title: string;
+    category: 'mandala' | 'poshak' | 'combo';
+    sub_category: string;
+    base_price_inr: number;
+    stock_qty?: number;
+    description: string;
+    craft_notes?: string;
+    artwork_key?: string;
+    image_url?: string | null;
+    variantLabel?: string;
+  }): Promise<Product> {
+    const id = input.id || `${input.category.slice(0, 3)}-${Date.now().toString().slice(-4)}`;
+    const slug = `${input.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${id}`;
+    const now = new Date().toISOString();
+    const stock = input.stock_qty ?? 10;
+    const artworkKey =
+      input.artwork_key ||
+      (input.category === 'mandala'
+        ? 'mandala-peacock'
+        : input.category === 'poshak'
+        ? 'poshak-morpankh'
+        : 'combo-janmashtami');
+
+    const variantId = `v_${id}_1`;
+    const variantLabel = input.variantLabel || (input.category === 'mandala' ? '12x12" Birch Board' : 'Size 2 (6")');
+    const sku = `${id.toUpperCase()}-STD`;
+
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      db.prepare(`
+        INSERT INTO products (
+          id, slug, title, category, sub_category, base_price_inr, stock_qty,
+          description, craft_notes, artwork_key, image_url, is_active, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+      `).run(
+        id,
+        slug,
+        input.title,
+        input.category,
+        input.sub_category,
+        input.base_price_inr,
+        stock,
+        input.description,
+        input.craft_notes || 'Handcrafted at KalaVrinda Studio.',
+        artworkKey,
+        input.image_url || null,
+        now
+      );
+      db.prepare(`
+        INSERT INTO product_variants (id, product_id, label, sku, price_delta_inr, stock_qty, metadata_json)
+        VALUES (?, ?, ?, ?, 0, ?, '{}')
+      `).run(variantId, id, variantLabel, sku, stock);
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      await pool.query(
+        `
+        INSERT INTO products (
+          id, slug, title, category, sub_category, base_price_inr, stock_qty,
+          description, craft_notes, artwork_key, image_url, is_active, created_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 1, $12)
+      `,
+        [
+          id,
+          slug,
+          input.title,
+          input.category,
+          input.sub_category,
+          input.base_price_inr,
+          stock,
+          input.description,
+          input.craft_notes || 'Handcrafted at KalaVrinda Studio.',
+          artworkKey,
+          input.image_url || null,
+          now,
+        ]
+      );
+      await pool.query(
+        `
+        INSERT INTO product_variants (id, product_id, label, sku, price_delta_inr, stock_qty, metadata_json)
+        VALUES ($1, $2, $3, $4, 0, $5, '{}')
+      `,
+        [variantId, id, variantLabel, sku, stock]
+      );
+    }
+
+    return (await this.getProductById(id))!;
+  }
+
+  async updateVariantStock(variantId: string, stockQty: number): Promise<boolean> {
+    if (this.driver === 'sqlite') {
+      const db = getSqliteDb();
+      const res = db.prepare('UPDATE product_variants SET stock_qty = ? WHERE id = ?').run(Math.max(0, stockQty), variantId);
+      return res.changes > 0;
+    } else {
+      await initPostgresSchema();
+      const pool = getPostgresPool();
+      const res = await pool.query('UPDATE product_variants SET stock_qty = $1 WHERE id = $2', [
+        Math.max(0, stockQty),
+        variantId,
+      ]);
+      return (res.rowCount ?? 0) > 0;
+    }
+  }
 }
 
 // Singleton repository export

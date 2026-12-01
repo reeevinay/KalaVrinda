@@ -39,6 +39,9 @@ export async function initPostgresSchema(): Promise<void> {
       await pool.query(schemaSql);
     }
 
+    // Ensure image_url column exists on pre-existing Postgres databases
+    await pool.query('ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url TEXT;');
+
     const res = await pool.query('SELECT COUNT(*) as count FROM products');
     const count = Number(res.rows[0]?.count || 0);
     if (count === 0) {

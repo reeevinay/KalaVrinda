@@ -37,14 +37,13 @@ export async function POST(request: NextRequest) {
       targetStatus = 'packed';
     }
 
-    // Update in database
-    if (order_id) {
-      await repository.updateOrderShipment(order_id, {
-        awb_code: awb,
-        shiprocket_shipment_id: shipment_id ? String(shipment_id) : undefined,
-        order_status: targetStatus,
-      });
-    }
+    // Update in database (match by order_number, id, awb_code, or shiprocket_order_id)
+    const lookupKey = order_id ? String(order_id) : String(awb);
+    const updatedOrder = await repository.updateOrderShipmentByAny(lookupKey, {
+      awb_code: awb,
+      shiprocket_shipment_id: shipment_id ? String(shipment_id) : undefined,
+      order_status: targetStatus,
+    });
 
     return NextResponse.json({
       status: 'success',
