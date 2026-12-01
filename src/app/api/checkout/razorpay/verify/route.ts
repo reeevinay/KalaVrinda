@@ -48,6 +48,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Idempotency guard: prevent double stock decrement or duplicate Shiprocket dispatch
+    if (order.payment_status === 'paid') {
+      return NextResponse.json({
+        success: true,
+        message: 'Order already verified.',
+        order,
+      });
+    }
+
     // 3. Update order payment status to 'paid' and order_status to 'confirmed'
     const updatedOrder = await repository.updateOrderPayment(
       order.id,

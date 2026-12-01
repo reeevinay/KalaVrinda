@@ -39,7 +39,11 @@ export async function calculateCartServerSide(cartItems: CartItemInput[]): Promi
   let subtotalInr = 0;
 
   for (const item of cartItems) {
-    const qty = Math.max(1, Math.floor(item.quantity || 1));
+    const rawQty = Number(item.quantity ?? 1);
+    if (!Number.isFinite(rawQty) || rawQty < 1 || rawQty > 50) {
+      throw new Error('Item quantity must be between 1 and 50.');
+    }
+    const qty = Math.floor(rawQty);
     const product = await repository.getProductById(item.productId);
     if (!product) {
       throw new Error(`Product with ID "${item.productId}" was not found in catalog.`);
@@ -50,20 +54,22 @@ export async function calculateCartServerSide(cartItems: CartItemInput[]): Promi
 
     if (item.variantId) {
       const variant = await repository.getVariantById(item.variantId);
-      if (variant && variant.product_id === product.id) {
-        unitPrice += variant.price_delta_inr;
-        variantLabelSnapshot = variant.label;
-        if (variant.stock_qty < qty) {
-          throw new Error(
-            `Insufficient stock for "${product.title}" (${variant.label}). Available: ${variant.stock_qty}, Requested: ${qty}`
-          );
-        }
+      if (!variant || variant.product_id !== product.id) {
+        throw new Error(`Invalid variant "${item.variantId}" for product "${product.title}".`);
+      }
+      unitPrice += variant.price_delta_inr;
+      variantLabelSnapshot = variant.label;
+      if (variant.stock_qty < qty) {
+        throw new Error(
+          `Insufficient stock for "${product.title}" (${variant.label}). Available: ${variant.stock_qty}, Requested: ${qty}`
+        );
       }
     }
 
     const itemAddons: { code: string; name: string; price: number }[] = [];
     if (item.addonCodes && Array.isArray(item.addonCodes)) {
-      for (const code of item.addonCodes) {
+      const uniqueCodes = Array.from(new Set(item.addonCodes.filter((c) => typeof c === 'string' && c.trim())));
+      for (const code of uniqueCodes) {
         const addon = await repository.getAddonById(code);
         if (addon) {
           unitPrice += addon.price_inr;

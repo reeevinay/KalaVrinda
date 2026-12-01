@@ -8,6 +8,7 @@ import { repository } from '../src/db/repository';
 import { calculateCartServerSide } from '../src/services/pricing';
 import { razorpayService } from '../src/services/razorpay';
 import { shiprocketService } from '../src/services/shiprocket';
+import { safeTimingEqual } from '../src/lib/security';
 
 async function runTests() {
   console.log('====================================================');
@@ -202,8 +203,48 @@ async function runTests() {
   assert.strictEqual(commission.name, 'Radhika Sen');
   console.log('✅ Bespoke commission persistence passed.');
 
+  // Test 9: Signature Safety (Mismatched-Length HMAC must return false, not throw)
+  console.log('\n[Test 9] Testing Malformed / Short Signature Safety...');
+  assert.strictEqual(razorpayService.verifyPaymentSignature(rzpOrder.id, testPaymentId, 'short'), false);
+  assert.strictEqual(razorpayService.verifyWebhookSignature('{"event":"order.paid"}', 'bad'), false);
+  assert.strictEqual(safeTimingEqual('abc', 'abcd'), false);
+  assert.strictEqual(safeTimingEqual('secret108', 'secret108'), true);
+  console.log('✅ Constant-time signature & length-mismatch safety passed.');
+
+  // Test 10: Pricing Tamper Resistance
+  console.log('\n[Test 10] Testing Pricing Tamper Resistance (Invalid Qty, Mismatched Variant, Duplicate Addons)...');
+  await assert.rejects(
+    () => calculateCartServerSide([{ productId: 'mnd-01', quantity: -5 }]),
+    /quantity/i
+  );
+  await assert.rejects(
+    () => calculateCartServerSide([{ productId: 'mnd-01', quantity: Infinity }]),
+    /quantity/i
+  );
+  await assert.rejects(
+    () => calculateCartServerSide([{ productId: 'psk-01', variantId: 'v_mnd_01_1', quantity: 1 }]),
+    /Invalid variant/i
+  );
+  const dedupedCart = await calculateCartServerSide([
+    { productId: 'psk-01', variantId: 'v_psk_01_2', addonCodes: ['pagdi', 'pagdi'], quantity: 1 },
+  ]);
+  assert.strictEqual(dedupedCart.subtotalInr, 899 + 199, 'Duplicate addon codes must be deduplicated');
+  console.log('✅ Pricing tamper resistance passed.');
+
+  // Test 11: Order Tracking & Shiprocket Webhook Lookup
+  console.log('\n[Test 11] Testing Order Tracking & Shiprocket Webhook Lookup...');
+  const wrongPhoneTrack = await repository.getOrderByNumberOrAwb(uniqueOrderNumber, '0000000000');
+  assert.strictEqual(wrongPhoneTrack, null, 'Wrong phone must not return order');
+  const validTrack = await repository.getOrderByNumberOrAwb(uniqueOrderNumber, '9829044108');
+  assert.ok(validTrack, 'Valid order_number + phone must return order');
+  const webhookUpdated = await repository.updateOrderShipmentByAny(uniqueOrderNumber, {
+    order_status: 'shipped',
+  });
+  assert.strictEqual(webhookUpdated?.order_status, 'shipped');
+  console.log('✅ Order tracking & webhook lookup passed.');
+
   console.log('\n====================================================');
-  console.log('🎉 ALL 8 TESTS PASSED WITH 100% SUCCESS!');
+  console.log('🎉 ALL 11 QUALITY & SAFETY TESTS PASSED!');
   console.log('====================================================');
 }
 

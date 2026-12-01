@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { safeTimingEqual } from '../lib/security';
 
 const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_KalaVrindaDemoKey108';
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'demoSecretKeyReplaceInProduction';
@@ -106,7 +107,7 @@ export class RazorpayService {
       .update(payload)
       .digest('hex');
 
-    return crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(signature));
+    return safeTimingEqual(expectedSignature, signature);
   }
 
   /**
@@ -124,7 +125,7 @@ export class RazorpayService {
       .update(rawBody)
       .digest('hex');
 
-    return crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(signatureHeader));
+    return safeTimingEqual(expectedSignature, signatureHeader);
   }
 }
 
