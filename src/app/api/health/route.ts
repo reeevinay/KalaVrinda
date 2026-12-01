@@ -25,7 +25,8 @@ export async function GET() {
         },
         shiprocket: {
           configured: Boolean(process.env.SHIPROCKET_EMAIL && !process.env.SHIPROCKET_EMAIL.includes('kalavrinda.art')),
-          pickupPostcode: process.env.SHIPROCKET_PICKUP_POSTCODE || '302001',
+          pickupPostcode: process.env.SHIPROCKET_PICKUP_POSTCODE || '282007',
+          pickupLocation: process.env.SHIPROCKET_PICKUP_LOCATION || 'KalaVrinda_Agra',
         },
       },
       thresholds: {

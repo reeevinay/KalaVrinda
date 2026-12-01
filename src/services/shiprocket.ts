@@ -2,7 +2,8 @@ import { Order } from '../db/types';
 
 const SHIPROCKET_EMAIL = process.env.SHIPROCKET_EMAIL || '';
 const SHIPROCKET_PASSWORD = process.env.SHIPROCKET_PASSWORD || '';
-const SHIPROCKET_PICKUP_POSTCODE = process.env.SHIPROCKET_PICKUP_POSTCODE || '302001';
+const SHIPROCKET_PICKUP_POSTCODE = process.env.SHIPROCKET_PICKUP_POSTCODE || '282007';
+const SHIPROCKET_PICKUP_LOCATION = process.env.SHIPROCKET_PICKUP_LOCATION || 'KalaVrinda_Agra';
 const SHIPROCKET_WEBHOOK_TOKEN = process.env.SHIPROCKET_WEBHOOK_TOKEN || 'demoShiprocketWebhookToken108';
 
 export interface ServiceabilityQuery {
@@ -164,7 +165,7 @@ export class ShiprocketService {
         const payload = {
           order_id: order.order_number,
           order_date: order.created_at,
-          pickup_location: 'Jaipur_Vrindavan_Atelier',
+          pickup_location: SHIPROCKET_PICKUP_LOCATION,
           billing_customer_name: order.customer_name,
           billing_last_name: '',
           billing_address: shippingAddress.address_line1 || 'Atelier Delivery',
