@@ -1,10 +1,10 @@
 import { Order } from '../db/types';
 
-const SHIPROCKET_EMAIL = process.env.SHIPROCKET_EMAIL || '';
-const SHIPROCKET_PASSWORD = process.env.SHIPROCKET_PASSWORD || '';
-const SHIPROCKET_PICKUP_POSTCODE = process.env.SHIPROCKET_PICKUP_POSTCODE || '282007';
-const SHIPROCKET_PICKUP_LOCATION = process.env.SHIPROCKET_PICKUP_LOCATION || 'KalaVrinda_Agra';
-const SHIPROCKET_WEBHOOK_TOKEN = process.env.SHIPROCKET_WEBHOOK_TOKEN || 'demoShiprocketWebhookToken108';
+const SHIPROCKET_EMAIL = (process.env.SHIPROCKET_EMAIL || '').trim();
+const SHIPROCKET_PASSWORD = (process.env.SHIPROCKET_PASSWORD || '').trim();
+const SHIPROCKET_PICKUP_POSTCODE = (process.env.SHIPROCKET_PICKUP_POSTCODE || '282007').trim();
+const SHIPROCKET_PICKUP_LOCATION = (process.env.SHIPROCKET_PICKUP_LOCATION || 'KalaVrinda_Agra').trim();
+const SHIPROCKET_WEBHOOK_TOKEN = (process.env.SHIPROCKET_WEBHOOK_TOKEN || 'demoShiprocketWebhookToken108').trim();
 
 export interface ServiceabilityQuery {
   pickupPostcode?: string;
