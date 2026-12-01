@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { repository } from '@/db/repository';
-import { isAdminAuthorized } from '@/lib/adminAuth';
+import { isAdminAuthorized, isAdminEnabled } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
+  if (!isAdminEnabled()) {
+    return NextResponse.json({ error: 'Not Found' }, { status: 404 });
+  }
   if (!isAdminAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -38,6 +41,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!isAdminEnabled()) {
+    return NextResponse.json({ error: 'Not Found' }, { status: 404 });
+  }
   if (!isAdminAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }

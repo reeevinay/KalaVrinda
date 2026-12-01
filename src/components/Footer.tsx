@@ -108,11 +108,6 @@ export function Footer({ onSelectCategory, onOpenCustomDrawer, onOpenInfoModal }
                   Track Order
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="hover:text-mayur transition-colors">
-                  Studio Admin
-                </Link>
-              </li>
             </ul>
           </div>
 
