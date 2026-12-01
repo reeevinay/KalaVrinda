@@ -5,6 +5,10 @@ import { OrderStatus } from '@/db/types';
 
 export const dynamic = 'force-dynamic';
 
+export async function GET() {
+  return NextResponse.json({ status: 'ok', endpoint: 'KalaVrinda Logistics Webhook' });
+}
+
 export async function POST(request: NextRequest) {
   try {
     const tokenHeader =
@@ -16,11 +20,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized webhook access token' }, { status: 401 });
     }
 
-    const payload = await request.json();
+    const rawText = await request.text();
+    let payload: any = {};
+    try {
+      payload = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      payload = {};
+    }
     const { order_id, awb, current_status, shipment_id } = payload;
 
+    // Handle Shiprocket "Test Webhook" ping payloads that omit order_id and awb
     if (!order_id && !awb) {
-      return NextResponse.json({ error: 'Missing order_id or awb in tracking payload' }, { status: 400 });
+      return NextResponse.json({ status: 'ok', test_ping: true });
     }
 
     // Map Shiprocket status string to internal OrderStatus
