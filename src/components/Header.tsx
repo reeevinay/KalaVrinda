@@ -234,43 +234,6 @@ export function Header({
               </div>
             </div>
           )}
-
-          {/* Horizontal Category Filter Strip */}
-          <div
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-ink/5"
-            role="group"
-            aria-label="Product categories"
-          >
-            {[
-              { id: 'all', label: 'All Works' },
-              { id: 'mandala', label: 'Mandala Art' },
-              { id: 'poshak', label: 'Krishna Poshak' },
-              { id: 'combo', label: 'Altar & Poshak Sets' },
-            ].map((cat) => {
-              const active = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => onSelectCategory(cat.id)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                    active
-                      ? 'bg-mayur text-khadi'
-                      : 'bg-surface text-ink border border-ink/12 hover:border-mayur'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={onOpenCustomDrawer}
-              className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-vermilion-soft text-vermilion border border-vermilion/20 hover:bg-vermilion hover:text-white"
-            >
-              Custom Request
-            </button>
-          </div>
         </div>
       </header>
     </>

@@ -296,6 +296,7 @@ export function StorefrontClient({ initialProducts }: StorefrontClientProps) {
       <CatalogGrid
         products={products}
         activeCategory={activeCategory}
+        onSelectCategory={setActiveCategory}
         searchQuery={searchQuery}
         isWishlistActive={isWishlistActive}
         wishlist={wishlist}

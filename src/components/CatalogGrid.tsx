@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Product } from '@/db/types';
 import { ArtworkRenderer } from './ArtworkRenderer';
 import { TiltPlate } from './TiltPlate';
@@ -9,6 +9,7 @@ import { useInView } from '@/hooks/useInView';
 interface CatalogGridProps {
   products: Product[];
   activeCategory: string;
+  onSelectCategory: (cat: string) => void;
   searchQuery: string;
   isWishlistActive: boolean;
   wishlist: string[];
@@ -30,6 +31,7 @@ const SUB_FILTERS_MAP: Record<string, string[]> = {
 export function CatalogGrid({
   products,
   activeCategory,
+  onSelectCategory,
   searchQuery,
   isWishlistActive,
   wishlist,
@@ -43,6 +45,35 @@ export function CatalogGrid({
   const [activeSubFilter, setActiveSubFilter] = useState('All');
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high'>('featured');
   const { ref: bespokeRef, isVisible: bespokeVisible } = useInView<HTMLElement>({ threshold: 0.12 });
+
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+
+  const categories = useMemo(
+    () => [
+      { id: 'all', label: 'All', count: products.length },
+      { id: 'mandala', label: 'Mandalas', count: products.filter((p) => p.category === 'mandala').length },
+      { id: 'poshak', label: 'Poshak', count: products.filter((p) => p.category === 'poshak').length },
+      { id: 'combo', label: 'Altar Sets', count: products.filter((p) => p.category === 'combo').length },
+    ],
+    [products]
+  );
+
+  useEffect(() => {
+    setActiveSubFilter('All');
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = tabRefs.current[activeCategory];
+      if (btn) {
+        setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth });
+      }
+    };
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeCategory, categories]);
 
   // Filter & sort
   const filteredProducts = useMemo(() => {
@@ -112,8 +143,63 @@ export function CatalogGrid({
         </div>
       </div>
 
-      {/* Sub-Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-4" role="group" aria-label="Sub-collections">
+      {/* Architectural Sliding-Underline Category Tabs (Zero Pills) */}
+      <div className="relative border-b border-ink/10 mt-1" role="tablist" aria-label="Product categories">
+        <div className="flex items-center justify-between gap-4">
+          <div className="relative flex items-center gap-5 sm:gap-8">
+            {categories.map((cat) => {
+              const active = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  ref={(el) => {
+                    tabRefs.current[cat.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => onSelectCategory(cat.id)}
+                  className={`relative py-3.5 text-xs sm:text-sm tracking-wide transition-colors duration-200 ${
+                    active ? 'text-mayur font-semibold' : 'text-muted hover:text-ink font-medium'
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <sup className={`ml-1 text-[10px] ${active ? 'text-zari-dark font-bold' : 'text-muted/70'}`}>
+                    {cat.count}
+                  </sup>
+                </button>
+              );
+            })}
+
+            {/* Animated Sliding Underline */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 h-[2px] bg-mayur transition-all duration-300 silk-transition"
+              style={{
+                left: `${indicator.left}px`,
+                width: `${indicator.width}px`,
+              }}
+            >
+              <span className="absolute right-0 -top-[1.5px] w-1 h-1 rounded-full bg-zari" />
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenCustomDrawer}
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-vermilion hover:text-vermilion-dark transition-colors py-2"
+          >
+            <span>+ Bespoke</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Minimalist Editorial Text Sub-Filters */}
+      <div
+        className="flex items-center gap-4 overflow-x-auto no-scrollbar py-3.5 mb-2"
+        role="group"
+        aria-label="Sub-collections"
+      >
         {subFilters.map((sub) => {
           const active = activeSubFilter === sub;
           return (
@@ -121,10 +207,10 @@ export function CatalogGrid({
               key={sub}
               type="button"
               onClick={() => setActiveSubFilter(sub)}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors ${
+              className={`shrink-0 pb-0.5 text-xs transition-all duration-200 border-b ${
                 active
-                  ? 'bg-ink text-khadi font-semibold'
-                  : 'bg-surface text-muted hover:text-ink border border-ink/10'
+                  ? 'border-ink text-ink font-semibold'
+                  : 'border-transparent text-muted hover:text-ink'
               }`}
             >
               {sub}
