@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Product } from '@/db/types';
 import { ArtworkRenderer } from './ArtworkRenderer';
 import { TiltPlate } from './TiltPlate';
+import { useInView } from '@/hooks/useInView';
 
 interface CatalogGridProps {
   products: Product[];
@@ -41,6 +42,7 @@ export function CatalogGrid({
 }: CatalogGridProps) {
   const [activeSubFilter, setActiveSubFilter] = useState('All');
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high'>('featured');
+  const { ref: bespokeRef, isVisible: bespokeVisible } = useInView<HTMLElement>({ threshold: 0.12 });
 
   // Filter & sort
   const filteredProducts = useMemo(() => {
@@ -66,17 +68,17 @@ export function CatalogGrid({
   }, [products, activeCategory, activeSubFilter, isWishlistActive, wishlist, searchQuery, sortBy]);
 
   const headingMap: Record<string, [string, string]> = {
-    all: ['Atelier Collection', 'All Sacred Creations'],
-    mandala: ['Sacred Geometry', 'Hand-Dotted Mandala Art'],
-    poshak: ['Vrindavan Shringar', 'Krishna & Laddu Gopal Poshak'],
-    combo: ['Coordinated Sets', 'Altar Backdrop & Poshak Sets'],
+    all: ['03 — Atelier Collection', 'All Sacred Creations'],
+    mandala: ['03 — Sacred Geometry', 'Hand-Dotted Mandala Art'],
+    poshak: ['03 — Vrindavan Shringar', 'Krishna & Laddu Gopal Poshak'],
+    combo: ['03 — Coordinated Sets', 'Altar Backdrop & Poshak Sets'],
   };
   const [eyebrow, title] = headingMap[activeCategory] || headingMap.all;
 
   const subFilters = SUB_FILTERS_MAP[activeCategory] || ['All'];
 
   return (
-    <main id="catalogSection" className="relative z-0 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <main id="catalogSection" className="relative z-0 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-14 sm:pt-20">
       {/* Section Heading & Sorting */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
         <div>
@@ -264,11 +266,17 @@ export function CatalogGrid({
       )}
 
       {/* Bespoke Commission Strip */}
-      <section aria-labelledby="bespokeHeading" className="mt-14 rounded-2xl bg-surface border border-ink/10 p-6 sm:p-8 shadow-atelier">
+      <section
+        ref={bespokeRef}
+        aria-labelledby="bespokeHeading"
+        className={`mt-16 rounded-2xl bg-surface border border-ink/10 p-6 sm:p-10 shadow-atelier ${
+          bespokeVisible ? 'reveal-visible' : 'reveal-hidden'
+        }`}
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">
-              Made-to-Order Studio
+              04 — Made-to-Order Studio
             </p>
             <h3 id="bespokeHeading" className="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">
               Commission a Custom Mandala or Festival Poshak

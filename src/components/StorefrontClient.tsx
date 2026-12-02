@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { Product } from '@/db/types';
 import { Header } from './Header';
 import { Hero } from './Hero';
+import { AtelierPhilosophy } from './AtelierPhilosophy';
+import { SignatureSpotlight } from './SignatureSpotlight';
 import { CatalogGrid } from './CatalogGrid';
 import { Footer } from './Footer';
 import { MobileDock } from './MobileDock';
@@ -277,7 +279,17 @@ export function StorefrontClient({ initialProducts }: StorefrontClientProps) {
         onOpenSizeGuide={() => setInfoModalTopic('size')}
       />
 
-      {/* Main Catalog Section */}
+      {/* 01 — Editorial Craft & Material Philosophy */}
+      <AtelierPhilosophy />
+
+      {/* 02 — Asymmetric Signature Spotlight */}
+      <SignatureSpotlight
+        products={products}
+        onOpenProduct={handleOpenProduct}
+        onQuickAdd={handleQuickAdd}
+      />
+
+      {/* 03 — Main Catalog Section */}
       <CatalogGrid
         products={products}
         activeCategory={activeCategory}
