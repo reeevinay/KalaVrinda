@@ -99,7 +99,7 @@ export function AtelierPhilosophy() {
     <section
       ref={ref}
       aria-labelledby="philosophyHeading"
-      className="relative border-b border-ink/10 bg-khadi py-16 sm:py-24 overflow-hidden"
+      className="relative border-b border-ink/10 bg-khadi py-8 sm:py-20 overflow-hidden"
     >
       {/* Subtle Kitamura-style vertical atelier margin caption on large screens */}
       <div
@@ -112,53 +112,56 @@ export function AtelierPhilosophy() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-12 border-b border-ink/10 ${
+          className={`grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end pb-6 sm:pb-12 border-b border-ink/10 ${
             isVisible ? 'reveal-visible' : 'reveal-hidden'
           }`}
         >
           <div className="lg:col-span-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-mayur mb-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-mayur mb-1.5 sm:mb-3">
               01 — Atelier Philosophy
             </p>
             <h2
               id="philosophyHeading"
-              className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
+              className="font-serif text-2xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.1]"
             >
               Crafted for quiet altars,{' '}
               <span className="italic font-normal text-mayur">not mass shelves.</span>
             </h2>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="hidden sm:block lg:col-span-5">
             <p className="text-sm sm:text-base text-muted leading-relaxed">
               Rooted in Braj devotion and disciplined geometry, each KalaVrinda piece balances visual stillness with enduring tactile materials meant to live in your home sanctuary for years.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink/10 pt-10">
+        {/* Horizontal swipe strip on mobile; 3-column monograph on desktop */}
+        <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-0 no-scrollbar md:divide-x divide-ink/10 pt-6 sm:pt-10 pb-2">
           {PILLARS.map((pillar, idx) => (
             <div
               key={pillar.num}
               style={{ transitionDelay: `${idx * 110}ms` }}
-              className={`py-7 md:py-0 md:px-8 first:md:pl-0 last:md:pr-0 ${
+              className={`w-[76vw] sm:w-[60vw] md:w-auto shrink-0 snap-start bg-surface md:bg-transparent p-4 md:p-0 md:px-8 first:md:pl-0 last:md:pr-0 rounded-2xl md:rounded-none border border-ink/8 md:border-0 ${
                 isVisible ? 'reveal-visible' : 'reveal-hidden'
               }`}
             >
-              <TiltPlate maxTilt={8} perspective={850} scaleOnHover={1.02} glare className="rounded-xl mb-5">
+              <TiltPlate maxTilt={8} perspective={850} scaleOnHover={1.02} glare className="rounded-xl mb-3.5 sm:mb-5">
                 <div className="aspect-[16/9] rounded-xl overflow-hidden border border-ink/10 shadow-atelier">
                   <MaterialMacroPlate type={pillar.macro} />
                 </div>
               </TiltPlate>
 
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-serif text-2xl font-bold text-zari-dark">{pillar.num}</span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-serif text-xl sm:text-2xl font-bold text-zari-dark">{pillar.num}</span>
+                <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                   {pillar.subtitle}
                 </span>
               </div>
-              <h3 className="font-serif text-2xl font-bold text-ink">{pillar.title}</h3>
-              <p className="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">{pillar.body}</p>
+              <h3 className="font-serif text-lg sm:text-2xl font-bold text-ink">{pillar.title}</h3>
+              <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm text-muted leading-relaxed line-clamp-3 md:line-clamp-none">
+                {pillar.body}
+              </p>
             </div>
           ))}
         </div>

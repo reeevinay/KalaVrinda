@@ -78,7 +78,7 @@ export function CatalogGrid({
   const subFilters = SUB_FILTERS_MAP[activeCategory] || ['All'];
 
   return (
-    <main id="catalogSection" className="relative z-0 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+    <main id="catalogSection" className="relative z-0 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-8 sm:pt-16">
       {/* Section Heading & Sorting */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
         <div>
@@ -151,7 +151,7 @@ export function CatalogGrid({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filteredProducts.map((product, idx) => {
             const isPoshak = product.category === 'poshak' || (product.variants && product.variants.some((v) => v.label.includes('Size')));
             const isSaved = wishlist.includes(product.id);
@@ -164,7 +164,7 @@ export function CatalogGrid({
                 className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/8 hover:border-mayur/40 shadow-atelier hover:shadow-lifted flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-square bg-sandstone/85 p-5 rounded-t-2xl preserve-3d border-b border-ink/6">
+                  <div className="relative aspect-square bg-sandstone/85 p-2.5 sm:p-5 rounded-t-2xl preserve-3d border-b border-ink/6">
                     <TiltPlate maxTilt={12} perspective={800} scaleOnHover={1.04} glare className="w-full h-full rounded-xl">
                       <div className="w-full h-full rounded-xl overflow-hidden border border-ink/10">
                         <ArtworkRenderer
@@ -176,7 +176,7 @@ export function CatalogGrid({
                       </div>
 
                       <span
-                        className="pointer-events-none absolute top-2 left-2 z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10 shadow-sm"
+                        className="hidden sm:inline-block pointer-events-none absolute top-2 left-2 z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-surface/95 text-ink border border-ink/10 shadow-sm"
                         style={{ transform: 'translateZ(26px)' }}
                       >
                         {product.sub_category}
@@ -191,14 +191,14 @@ export function CatalogGrid({
                         aria-pressed={isSaved}
                         aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
                         style={{ transform: 'translateZ(26px)' }}
-                        className={`absolute top-2 right-2 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 border shadow-sm ${
+                        className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 border shadow-sm ${
                           isSaved
                             ? 'bg-vermilion text-white border-vermilion scale-105'
                             : 'bg-surface/95 text-ink border-ink/10 hover:border-mayur'
                         }`}
                       >
                         <svg
-                          className="w-4 h-4"
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4"
                           fill={isSaved ? 'currentColor' : 'none'}
                           stroke="currentColor"
                           strokeWidth="1.9"
@@ -214,36 +214,36 @@ export function CatalogGrid({
                     </TiltPlate>
                   </div>
 
-                  <div className="p-4 sm:p-5 pb-2">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-muted">
-                      <span>{product.sub_category}</span>
-                      <span>Handmade Atelier</span>
+                  <div className="p-3 sm:p-5 pb-1.5 sm:pb-2">
+                    <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-medium text-muted">
+                      <span className="truncate">{product.sub_category}</span>
+                      <span className="hidden sm:inline">Handmade Atelier</span>
                     </div>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink mt-1 leading-snug">
+                    <h3 className="font-serif text-base sm:text-2xl font-bold text-ink mt-0.5 sm:mt-1 leading-snug line-clamp-2">
                       {product.title}
                     </h3>
-                    <p className="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
+                    <p className="hidden sm:line-clamp-2 text-xs text-muted mt-1.5 leading-relaxed">
                       {product.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 mt-2 border-t border-ink/8 flex items-center justify-between gap-2">
+                <div className="px-3 sm:px-5 pb-3 sm:pb-5 pt-2 sm:pt-3 mt-1 sm:mt-2 border-t border-ink/8 flex items-center justify-between gap-1.5 sm:gap-2">
                   <div>
-                    <span className="text-[11px] text-muted block">From</span>
-                    <span className="text-base sm:text-lg font-bold text-ink">
+                    <span className="hidden sm:block text-[11px] text-muted">From</span>
+                    <span className="text-sm sm:text-lg font-bold text-ink">
                       ₹{product.base_price_inr.toLocaleString('en-IN')}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onQuickAdd(product);
                       }}
-                      className="px-3 py-2 rounded-full bg-khadi hover:bg-sandstone text-ink border border-ink/12 text-xs font-semibold transition-colors"
+                      className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full bg-khadi hover:bg-sandstone text-ink border border-ink/12 text-[11px] sm:text-xs font-semibold transition-colors"
                     >
                       Add
                     </button>
@@ -253,7 +253,7 @@ export function CatalogGrid({
                         e.stopPropagation();
                         onOpenProduct(product.id);
                       }}
-                      className="px-3.5 py-2 rounded-full bg-mayur hover:bg-mayur-dark text-khadi text-xs font-semibold transition-colors"
+                      className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-mayur hover:bg-mayur-dark text-khadi text-xs font-semibold transition-colors"
                     >
                       {isPoshak ? 'Choose Size' : 'Options'}
                     </button>

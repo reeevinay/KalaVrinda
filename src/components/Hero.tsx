@@ -148,7 +148,7 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
         </div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Editorial Copy with Staggered Reveal */}
           <div className="lg:col-span-7 text-left">
@@ -168,42 +168,42 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
             </h1>
 
             <p
-              className="animate-fade-up mt-4 text-sm sm:text-base text-khadi/85 max-w-xl leading-relaxed"
+              className="animate-fade-up mt-3 sm:mt-4 text-xs sm:text-base text-khadi/85 max-w-xl leading-relaxed line-clamp-2 sm:line-clamp-none"
               style={{ animationDelay: '140ms' }}
             >
               Each mandala is hand-dotted on archival surfaces with metallic zari and acrylic pigments, paired with cotton-lined silk and zardozi poshaks tailored from Size 0 to Size 6.
             </p>
 
             <div
-              className="animate-fade-up mt-6 sm:mt-8 flex flex-wrap items-center gap-3"
+              className="animate-fade-up mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3"
               style={{ animationDelay: '210ms' }}
             >
               <button
                 type="button"
                 onClick={() => onSelectCategory('mandala')}
-                className="px-6 py-3 rounded-full bg-zari text-ink font-semibold text-xs sm:text-sm hover:bg-zari-light active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-khadi shadow-sm"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-zari text-ink font-semibold text-xs sm:text-sm hover:bg-zari-light active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-khadi shadow-sm"
               >
-                Browse Mandala Art
+                Browse Mandalas
               </button>
               <button
                 type="button"
                 onClick={() => onSelectCategory('poshak')}
-                className="px-6 py-3 rounded-full bg-mayur-dark/80 hover:bg-mayur-dark text-khadi border border-khadi/30 font-semibold text-xs sm:text-sm active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-zari-light"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-mayur-dark/80 hover:bg-mayur-dark text-khadi border border-khadi/30 font-semibold text-xs sm:text-sm active:scale-[0.97] transition-all duration-300 silk-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-zari-light"
               >
-                Shop Krishna Poshak
+                Shop Poshak
               </button>
               <button
                 type="button"
                 onClick={onOpenSizeGuide}
-                className="px-4 py-3 rounded-full text-khadi/85 hover:text-zari-light text-xs font-medium underline underline-offset-4 transition-colors"
+                className="hidden sm:inline-flex px-4 py-3 rounded-full text-khadi/85 hover:text-zari-light text-xs font-medium underline underline-offset-4 transition-colors"
               >
                 Thakurji Ghera Guide
               </button>
             </div>
 
-            {/* Factual Craft Specifications */}
+            {/* Factual Craft Specifications (Desktop/Tablet) */}
             <dl
-              className="animate-fade-up mt-8 pt-6 border-t border-khadi/15 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg"
+              className="animate-fade-up hidden sm:grid mt-8 pt-6 border-t border-khadi/15 grid-cols-3 gap-6 max-w-lg"
               style={{ animationDelay: '280ms' }}
             >
               <div>
@@ -227,8 +227,8 @@ export function Hero({ onSelectCategory, onOpenProduct, onOpenSizeGuide }: HeroP
             </dl>
           </div>
 
-          {/* Right Featured Pair Frame with Tactile 3D Tilt */}
-          <div className="lg:col-span-5 animate-fade-up" style={{ animationDelay: '160ms' }}>
+          {/* Right Featured Pair Frame with Tactile 3D Tilt (Desktop) */}
+          <div className="hidden lg:block lg:col-span-5 animate-fade-up" style={{ animationDelay: '160ms' }}>
             <TiltPlate maxTilt={10} perspective={900} scaleOnHover={1.025} className="max-w-md mx-auto lg:ml-auto rounded-2xl">
               <div className="bg-surface text-ink rounded-2xl p-3.5 sm:p-4 border border-zari/40 shadow-sheet preserve-3d">
                 <div className="grid grid-cols-2 gap-3 preserve-3d">

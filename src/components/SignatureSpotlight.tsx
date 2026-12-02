@@ -76,7 +76,7 @@ export function SignatureSpotlight({
     <section
       ref={ref}
       aria-labelledby="spotlightHeading"
-      className="border-b border-ink/10 bg-surface py-16 sm:py-24"
+      className="hidden md:block border-b border-ink/10 bg-surface py-16 sm:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
