@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/db/types';
 import { Header } from './Header';
+import { AtelierPreloader } from './AtelierPreloader';
 import { Hero } from './Hero';
 import { AtelierPhilosophy } from './AtelierPhilosophy';
 import { SignatureSpotlight } from './SignatureSpotlight';
@@ -256,6 +257,8 @@ export function StorefrontClient({ initialProducts }: StorefrontClientProps) {
 
   return (
     <>
+      <AtelierPreloader />
+
       {/* Header */}
       <Header
         activeCategory={activeCategory}
