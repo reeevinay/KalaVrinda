@@ -12,6 +12,49 @@ interface SignatureSpotlightProps {
   onQuickAdd: (product: Product) => void;
 }
 
+const ANATOMY_LAYERS = {
+  mandala: [
+    {
+      num: '01',
+      label: 'Central Bindu & Inner Lotus',
+      value: '24-point hand-spaced radial anchor',
+      ringStyle: 'inset-[36%] rounded-full border-2 border-zari-light bg-zari/15',
+    },
+    {
+      num: '02',
+      label: 'Metallic Zari Dot Rings',
+      value: 'Layered acrylic & antique gold pigment',
+      ringStyle: 'inset-[14%] rounded-full border-2 border-dashed border-zari-light bg-zari/10',
+    },
+    {
+      num: '03',
+      label: 'Seasoned Birch & UV Seal',
+      value: 'Matte archival finish · 12" / 18" / 24"',
+      ringStyle: 'inset-2 rounded-2xl border-2 border-zari-light/90',
+    },
+  ],
+  poshak: [
+    {
+      num: '01',
+      label: 'Choli & Pagdi Crest',
+      value: 'Adjustable waist tie & matching mukut',
+      ringStyle: 'top-[14%] left-[34%] right-[34%] bottom-[52%] rounded-xl border-2 border-zari-light bg-zari/15',
+    },
+    {
+      num: '02',
+      label: 'Dabka Zardozi Ghera',
+      value: 'Peacock raw silk · Size 0 (3") to Size 6 (12")',
+      ringStyle: 'inset-[18%] top-[24%] rounded-full border-2 border-dashed border-zari-light bg-zari/10',
+    },
+    {
+      num: '03',
+      label: 'Soft Mulmul Cotton Core',
+      value: 'Breathable inner lining gentle on Thakurji',
+      ringStyle: 'inset-[38%] top-[42%] rounded-full border-2 border-zari-light',
+    },
+  ],
+};
+
 export function SignatureSpotlight({
   products,
   onOpenProduct,
@@ -22,28 +65,18 @@ export function SignatureSpotlight({
   const poshak = products.find((p) => p.id === 'psk-01') || products[1];
 
   const [selectedKey, setSelectedKey] = useState<'mandala' | 'poshak'>('mandala');
+  const [activeLayerIdx, setActiveLayerIdx] = useState<number | null>(0);
 
   if (!mandala) return null;
   const activeProduct = selectedKey === 'poshak' && poshak ? poshak : mandala;
-
-  const specs =
-    activeProduct.category === 'mandala'
-      ? [
-          { label: 'Surface', value: 'Seasoned Birch Ply / Archival Panel' },
-          { label: 'Pigment', value: 'Hand-Placed Acrylic & Metallic Zari' },
-          { label: 'Formats', value: '12" · 18" Framed · 24" Collector' },
-        ]
-      : [
-          { label: 'Textile', value: 'Peacock Raw Silk & Mulmul Lining' },
-          { label: 'Embroidery', value: 'Hand-Worked Dabka Zardozi Trim' },
-          { label: 'Ghera Fit', value: 'Size 0 (3") through Size 6 (12")' },
-        ];
+  const layers = ANATOMY_LAYERS[selectedKey];
+  const activeLayer = activeLayerIdx !== null ? layers[activeLayerIdx] : null;
 
   return (
     <section
       ref={ref}
       aria-labelledby="spotlightHeading"
-      className="border-b border-ink/10 bg-surface py-14 sm:py-20"
+      className="border-b border-ink/10 bg-surface py-16 sm:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
@@ -59,7 +92,7 @@ export function SignatureSpotlight({
               id="spotlightHeading"
               className="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1"
             >
-              Atelier Monograph
+              Craft Anatomy &amp; Monograph
             </h2>
           </div>
 
@@ -67,7 +100,10 @@ export function SignatureSpotlight({
             <div className="inline-flex items-center p-1 rounded-full bg-khadi border border-ink/12 self-start sm:self-auto">
               <button
                 type="button"
-                onClick={() => setSelectedKey('mandala')}
+                onClick={() => {
+                  setSelectedKey('mandala');
+                  setActiveLayerIdx(0);
+                }}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 silk-transition ${
                   selectedKey === 'mandala'
                     ? 'bg-mayur text-khadi shadow-sm'
@@ -78,7 +114,10 @@ export function SignatureSpotlight({
               </button>
               <button
                 type="button"
-                onClick={() => setSelectedKey('poshak')}
+                onClick={() => {
+                  setSelectedKey('poshak');
+                  setActiveLayerIdx(0);
+                }}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 silk-transition ${
                   selectedKey === 'poshak'
                     ? 'bg-mayur text-khadi shadow-sm'
@@ -96,9 +135,9 @@ export function SignatureSpotlight({
             isVisible ? 'reveal-visible' : 'reveal-hidden'
           }`}
         >
-          {/* Left: Interactive 3D Plate */}
+          {/* Left: Interactive 3D Plate with Anatomy Layer Highlight */}
           <div className="lg:col-span-6">
-            <div className="bg-sandstone rounded-3xl p-6 sm:p-10 border border-ink/10 flex items-center justify-center">
+            <div className="bg-sandstone rounded-3xl p-6 sm:p-10 border border-ink/10 flex flex-col items-center justify-center relative">
               <TiltPlate
                 maxTilt={14}
                 perspective={850}
@@ -106,18 +145,39 @@ export function SignatureSpotlight({
                 glare
                 className="w-full max-w-sm aspect-square rounded-2xl"
               >
-                <div className="w-full h-full rounded-2xl overflow-hidden border border-ink/15 shadow-lifted">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-ink/15 shadow-lifted">
                   <ArtworkRenderer
                     artType={activeProduct.artwork_key}
                     imageUrl={activeProduct.image_url}
                     alt={activeProduct.title}
                   />
+
+                  {/* Highlight overlay for selected Craft Anatomy layer */}
+                  {activeLayer && (
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute transition-all duration-500 silk-transition ${activeLayer.ringStyle}`}
+                      style={{
+                        boxShadow: '0 0 0 9999px rgba(28, 25, 23, 0.22)',
+                      }}
+                    />
+                  )}
                 </div>
+
+                {activeLayer && (
+                  <div
+                    className="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-ink text-khadi text-[11px] font-semibold shadow-sheet whitespace-nowrap border border-zari/40"
+                    style={{ transform: 'translateX(-50%) translateZ(28px)' }}
+                  >
+                    <span className="text-zari-light mr-1.5">{activeLayer.num}</span>
+                    {activeLayer.label}
+                  </div>
+                )}
               </TiltPlate>
             </div>
           </div>
 
-          {/* Right: Editorial Details & Numbered Specs */}
+          {/* Right: Editorial Details & Interactive Craft Anatomy */}
           <div className="lg:col-span-6 space-y-6">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mayur">
@@ -131,14 +191,41 @@ export function SignatureSpotlight({
               </p>
             </div>
 
-            <dl className="divide-y divide-ink/10 border-y border-ink/10">
-              {specs.map((spec) => (
-                <div key={spec.label} className="py-3 flex items-center justify-between gap-4 text-xs sm:text-sm">
-                  <dt className="text-muted font-medium">{spec.label}</dt>
-                  <dd className="text-ink font-semibold text-right">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted mb-2">
+                Select Layer to Inspect Anatomy
+              </p>
+              <div className="divide-y divide-ink/10 border-y border-ink/10">
+                {layers.map((layer, idx) => {
+                  const isActive = activeLayerIdx === idx;
+                  return (
+                    <button
+                      key={layer.num}
+                      type="button"
+                      onMouseEnter={() => setActiveLayerIdx(idx)}
+                      onClick={() => setActiveLayerIdx(idx)}
+                      className={`w-full text-left py-3.5 px-3 -mx-3 rounded-xl flex items-center justify-between gap-4 transition-colors duration-200 ${
+                        isActive ? 'bg-khadi' : 'hover:bg-khadi/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`font-serif text-lg font-bold ${
+                            isActive ? 'text-vermilion' : 'text-zari-dark'
+                          }`}
+                        >
+                          {layer.num}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-ink">
+                          {layer.label}
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted text-right">{layer.value}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <div>

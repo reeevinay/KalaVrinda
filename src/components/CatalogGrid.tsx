@@ -161,10 +161,10 @@ export function CatalogGrid({
                 key={product.id}
                 onClick={() => onOpenProduct(product.id)}
                 style={{ animationDelay: `${Math.min(idx * 55, 330)}ms` }}
-                className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/10 hover:border-mayur/40 shadow-atelier hover:shadow-lifted flex flex-col justify-between"
+                className="animate-fade-up atelier-card group cursor-pointer bg-surface rounded-2xl border border-ink/8 hover:border-mayur/40 shadow-atelier hover:shadow-lifted flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-square bg-sandstone p-3.5 rounded-t-2xl preserve-3d">
+                  <div className="relative aspect-square bg-sandstone/85 p-5 rounded-t-2xl preserve-3d border-b border-ink/6">
                     <TiltPlate maxTilt={12} perspective={800} scaleOnHover={1.04} glare className="w-full h-full rounded-xl">
                       <div className="w-full h-full rounded-xl overflow-hidden border border-ink/10">
                         <ArtworkRenderer
